@@ -16,4 +16,9 @@
     theme = "event-horizon";
   }
   try { document.documentElement.dataset.theme = theme; } catch (error) {}
+  try {
+    var fonts = JSON.parse(window.localStorage.getItem("sfa.fonts")) || {};
+    if (/^[a-z0-9-]{2,30}$/.test(fonts.head)) document.documentElement.dataset.fontHead = fonts.head;
+    if (/^[a-z0-9-]{2,30}$/.test(fonts.text)) document.documentElement.dataset.fontText = fonts.text;
+  } catch (error) {}
 })();

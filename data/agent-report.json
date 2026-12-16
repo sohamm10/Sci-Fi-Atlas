@@ -1,28 +1,28 @@
 {
  "generatedAt": "2026-12-16",
- "elapsed": "1 h 41 min (estimated)",
- "waiting": "2 min (estimated)",
+ "elapsed": "1 h 53 min (estimated)",
+ "waiting": "5 min (estimated)",
  "intro": "Claude planned and checked the work, and four other AI agents did most of the building. This is what each one did, how long it took and what it would cost.",
  "agents": [
   {
    "name": "Claude",
    "model": "Claude Opus 5.5",
-   "built": "Plan, spec, 10 introductions, 71 takes, corrections, testing, publishing",
-   "tasks": "6 / 0 / 0",
+   "built": "Plan, spec, 10 introductions, 71 takes, font settings, corrections, testing, publishing",
+   "tasks": "7 / 0 / 0",
    "time": {
-    "value": "37 min",
+    "value": "46 min",
     "basis": "estimated"
    },
    "tokensIn": {
-    "value": "13,197,690",
+    "value": "15,577,443",
     "basis": "measured"
    },
    "tokensOut": {
-    "value": "115,323",
+    "value": "131,758",
     "basis": "measured"
    },
    "cost": {
-    "value": "$7.33",
+    "value": "$8.32",
     "basis": "estimated"
    },
    "extraCost": {
@@ -144,21 +144,21 @@
   "name": "Total",
   "model": "",
   "built": "",
-  "tasks": "11 / 1 / 1",
+  "tasks": "12 / 1 / 1",
   "time": {
-   "value": "2 h 10 min",
+   "value": "2 h 19 min",
    "basis": "estimated"
   },
   "tokensIn": {
-   "value": "26,726,853",
+   "value": "29,106,606",
    "basis": "measured"
   },
   "tokensOut": {
-   "value": "460,526",
+   "value": "476,961",
    "basis": "measured"
   },
   "cost": {
-   "value": "$8.88",
+   "value": "$9.87",
    "basis": "estimated"
   },
   "extraCost": {
@@ -171,7 +171,8 @@
   "Tasks are shown as done / failed / retried. Codex's first JavaScript attempt was rejected and redone.",
   "Share of the project: each task had a weight, all adding up to 100. The weight was split between the agents whose work survived in the finished site. The split is a judgement by Claude, which is also one of the agents.",
   "Claude's share is higher than first planned (45% instead of 32%), because fixes to other agents' work count towards Claude.",
-  "Input tokens include text re-read from cache: Claude 12,758,643, Antigravity 1,733,235, Codex 7,357,258, DeepSeek 3,816,320. Cached text costs much less.",
+  "The Settings panel with 20 print fonts was requested after the weights were set, so it isn't part of the percentages. Claude built it. Its time, tokens and lines are included.",
+  "Input tokens include text re-read from cache: Claude 15,114,450, Antigravity 1,733,235, Codex 7,357,258, DeepSeek 3,816,320. Cached text costs much less.",
   "Costs are measured tokens multiplied by official API prices on 16 December 2026. They are estimates of what the work would cost through the API.",
   "Extra is what was probably paid on top of subscriptions. Claude and Antigravity are assumed to be covered by a plan; Codex ran on a ChatGPT sign-in; DeepSeek is assumed to be billed by use; Ollama ran on this PC.",
   "The four workers were meant to run at the same time, but DeepSeek, Antigravity and Codex ended up running one after another. Ollama's draft and the data download ran alongside them.",

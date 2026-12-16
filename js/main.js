@@ -13,6 +13,7 @@ import { renderMakingOf } from "./views/making-of.js";
 import { renderTray } from "./tray.js";
 import { movieForAction, compareButtonState } from "./cards.js";
 import { shortDate } from "./format.js";
+import { setUpSettings } from "./settings.js";
 
 let archive = null;
 let currentRoute = null;
@@ -452,5 +453,6 @@ function collapseFiltersOnPhones() {
 }
 
 setUpEvents();
+setUpSettings();
 collapseFiltersOnPhones();
 loadArchive(false);

@@ -4,12 +4,12 @@ Sci-Fi Atlas, 16 December 2026. Figures are marked (m) measured or (e) estimated
 
 | Agent | Model | Tasks done / failed / retried | Output | Time | Tokens in | Tokens out | Total tokens | Cost | Extra paid | Contribution |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Claude | Claude Opus 5.5 | 6 / 0 / 0 | 259 lines; 61 films re-sorted; all 500 placements checked; 81 short texts | 37 min (e) | 13,197,690 (m) | 115,323 (m) | 13,313,013 (m) | $7.33 (e) | $0.00 (e) | 45% |
+| Claude | Claude Opus 5.5 | 7 / 0 / 0 | 1,149 lines; 61 films re-sorted; all 500 placements checked; 81 short texts | 46 min (e) | 15,577,443 (m) | 131,758 (m) | 15,709,201 (m) | $8.32 (e) | $0.00 (e) | 45% |
 | Antigravity | Gemini 4 Hydrogen (High) | 1 / 0 / 0 | 3,948 lines in 10 files | 7 min (m) | 2,056,855 (m) | 90,376 (m) | 2,147,231 (m) | $1.29 (e) | $0.00 (e) | 19% |
 | Codex | gpt-6-luna | 2 / 1 / 1 | 2,093 lines in 18 files; 8 review findings | 38 min (m) | 7,606,838 (m) | 116,660 (m) | 7,723,498 (m) | $0.16 (e) | $0.00 (m) | 20% |
 | DeepSeek | deepseek-flash | 1 / 0 / 0 | 3,892 lines in 6 files | 9 min (m) | 3,863,167 (m) | 135,145 (m) | 3,998,312 (m) | $0.10 (e) | $0.10 (e) | 13% |
 | Ollama | qwen3:8b (local) | 1 / 0 / 0 | 93 keywords, 10 draft definitions | 40 min (m) | 2,303 (m) | 3,022 (m) | 5,325 (m) | $0.00 (m) | $0.00 (m) | 3% |
-| Total |  | 11 / 1 / 1 | 10,192 lines | 2 h 10 min (e) | 26,726,853 (m) | 460,526 (m) | 27,187,379 (m) | $8.88 (e) | $0.10 (e) | 100% |
+| Total |  | 12 / 1 / 1 | 11,082 lines | 2 h 19 min (e) | 29,106,606 (m) | 476,961 (m) | 29,583,567 (m) | $9.87 (e) | $0.10 (e) | 100% |
 
 ## Quality
 
@@ -21,9 +21,9 @@ Sci-Fi Atlas, 16 December 2026. Figures are marked (m) measured or (e) estimated
 
 ## Time
 
-- Start to finish: 1 h 41 min (e)
-- All agents added together: 2 h 10 min (e)
-- Waiting for approval, included in start to finish: 2 min (e)
+- Start to finish: 1 h 53 min (e)
+- All agents added together: 2 h 19 min (e)
+- Waiting for approval, included in start to finish: 5 min (e)
 
 ## How the contribution was worked out
 
@@ -48,10 +48,10 @@ Lines of HTML, CSS, JavaScript and Python, including tests. Line counts are meas
 
 | Agent | Lines | Share |
 |---|---|---|
-| Claude | 259 | 2.5% |
-| Antigravity | 3,948 | 38.7% |
-| Codex | 2,093 | 20.5% |
-| DeepSeek | 3,892 | 38.2% |
+| Claude | 1,149 | 10.4% |
+| Antigravity | 3,948 | 35.6% |
+| Codex | 2,093 | 18.9% |
+| DeepSeek | 3,892 | 35.1% |
 | Ollama | 0 | 0.0% |
 
 ## Prices used
@@ -71,7 +71,8 @@ USD per million tokens, checked on 16 December 2026.
 - Tasks are shown as done / failed / retried. Codex's first JavaScript attempt was rejected and redone.
 - Share of the project: each task had a weight, all adding up to 100. The weight was split between the agents whose work survived in the finished site. The split is a judgement by Claude, which is also one of the agents.
 - Claude's share is higher than first planned (45% instead of 32%), because fixes to other agents' work count towards Claude.
-- Input tokens include text re-read from cache: Claude 12,758,643, Antigravity 1,733,235, Codex 7,357,258, DeepSeek 3,816,320. Cached text costs much less.
+- The Settings panel with 20 print fonts was requested after the weights were set, so it isn't part of the percentages. Claude built it. Its time, tokens and lines are included.
+- Input tokens include text re-read from cache: Claude 15,114,450, Antigravity 1,733,235, Codex 7,357,258, DeepSeek 3,816,320. Cached text costs much less.
 - Costs are measured tokens multiplied by official API prices on 16 December 2026. They are estimates of what the work would cost through the API.
 - Extra is what was probably paid on top of subscriptions. Claude and Antigravity are assumed to be covered by a plan; Codex ran on a ChatGPT sign-in; DeepSeek is assumed to be billed by use; Ollama ran on this PC.
 - The four workers were meant to run at the same time, but DeepSeek, Antigravity and Codex ended up running one after another. Ollama's draft and the data download ran alongside them.

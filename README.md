@@ -19,6 +19,7 @@ Explore, sort and compare 375 science fiction films in ten subgenres.
 - Compares two to four films side by side.
 - Saves your own ratings, notes and watchlist in your browser. Nothing is sent anywhere.
 - Has five themes. Add `?theme=event-horizon`, `neo-kyoto`, `orbital-white`, `arrakis` or `phosphor` to the address to open one directly.
+- Lets you change the fonts in **Settings**: 20 typefaces used in, or modelled on, commercial printing, for headings, text or both.
 
 The subgenre introductions and "Claude's take" are opinions written by AI, and are labelled that way.
 
@@ -65,6 +66,6 @@ Five AI agents: Claude, Antigravity, Codex, DeepSeek and Ollama. See the [agent 
 ## Credits
 
 - Film data and images: [TMDB](https://www.themoviedb.org). This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.
-- Fonts, all under the SIL Open Font License: Bodoni Moda, Hanken Grotesk, Sofia Sans Condensed, Sofia Sans Extra Condensed, Onest, DM Mono, Archivo and JetBrains Mono. The licences are in `assets/fonts`.
+- Fonts, all under the SIL Open Font License: Bodoni Moda, Hanken Grotesk, Sofia Sans Condensed, Sofia Sans Extra Condensed, Onest, DM Mono, Archivo, JetBrains Mono and the 20 print fonts in Settings. The licences are in `assets/fonts` and `assets/fonts/print`.
 
 A personal, non-commercial demo.

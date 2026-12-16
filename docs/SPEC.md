@@ -101,6 +101,8 @@ Footer: TMDB logo linking to https://www.themoviedb.org, unmodified and smaller 
 ## 5. Saved data
 `localStorage`: `sfa.theme` (id), `sfa.user` (`{ "<id>": { rating, note, watch } }`), `sfa.compare` (array of ids, max 4). All access is wrapped so that blocked or corrupt storage never breaks the site.
 
+`sfa.fonts` (`{ head, text }`, ids from `js/fonts.js`): the fonts chosen in Settings. They override the theme's fonts through `data-font-head` and `data-font-text` on `<html>`. `css/print-fonts.css` and `js/fonts.js` hold the 20 choices.
+
 ## 6. Security and robustness
 Text only through `textContent`. No `innerHTML` with data. Validate ids, route values, theme ids and saved data. External links use `rel="noopener"`.
 

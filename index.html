@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/themes/orbital-white.css">
   <link rel="stylesheet" href="css/themes/arrakis.css">
   <link rel="stylesheet" href="css/themes/phosphor.css">
+  <link rel="stylesheet" href="css/print-fonts.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -46,6 +47,13 @@
           <path d="M10 2.8A7.2 7.2 0 0 1 10 17.2Z" fill="currentColor"/>
         </svg>
         <span>Themes</span>
+      </button>
+      <button type="button" class="btn-themes btn-settings" data-action="open-settings" aria-label="Settings">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <g fill="currentColor"><circle cx="13" cy="5.5" r="2.3"/><circle cx="7" cy="10" r="2.3"/><circle cx="12" cy="14.5" r="2.3"/></g>
+        </svg>
+        <span>Settings</span>
       </button>
     </div>
   </header>
@@ -595,6 +603,31 @@
       </div>
     </div>
   </footer>
+
+  <dialog id="settings-dialog" class="theme-dialog settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">Settings</p>
+        <h2 id="settings-title">Fonts</h2>
+      </div>
+      <button type="button" class="btn btn-icon dialog-close" data-close-settings aria-label="Close settings">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+    <fieldset class="font-target">
+      <legend>Change</legend>
+      <label><input type="radio" name="fontTarget" value="both" checked> Everything</label>
+      <label><input type="radio" name="fontTarget" value="head"> Headings</label>
+      <label><input type="radio" name="fontTarget" value="text"> Text</label>
+    </fieldset>
+    <div class="font-now">
+      <p>Headings: <strong data-slot="headFont"></strong><br>Text: <strong data-slot="textFont"></strong></p>
+      <button type="button" class="btn btn-secondary" data-reset-fonts>Use theme fonts</button>
+    </div>
+    <div class="font-list" data-list="fonts"></div>
+  </dialog>
 
   <dialog id="theme-dialog" class="theme-dialog" aria-labelledby="theme-dialog-title">
     <div class="dialog-head">
