@@ -47,6 +47,7 @@ M = 1000.0
 PRIMARY_MIN_VOTES = 500
 FALLBACK_MIN_VOTES = 100
 TOP_N = 50
+DEFAULT_EXTRA = 725
 MIN_RUNTIME = 40
 CACHE_MAX_DAYS = 180
 
@@ -615,7 +616,10 @@ def build_dataset(
     raw_overrides: Any = None,
     *,
     now: datetime | None = None,
+    extra: int = DEFAULT_EXTRA,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
+    if isinstance(extra, bool) or not isinstance(extra, int) or extra < 0:
+        raise BuildError("extra must be a non-negative integer")
     rules = prepare_rules(raw_rules)
     overrides = prepare_overrides(raw_overrides, rules)
     entries = load_cache_entries(cache_dir)
@@ -677,6 +681,7 @@ def build_dataset(
     selected_ranks: dict[int, dict[str, int]] = {}
     selected_match_info: dict[tuple[int, str], dict[str, Any]] = {}
     overrides_applied: list[dict[str, Any]] = []
+    subgenre_override_info: dict[str, dict[int, str]] = {}
 
     for sub_id, rule in rules.items():
         matched_ids: set[int] = set()
@@ -769,6 +774,67 @@ def build_dataset(
             "minVotes": min_votes,
             "selected": selected_report,
         }
+        subgenre_override_info[sub_id] = {
+            cid: override_reasons.get(cid, "") for cid in forced_by_override
+        }
+
+    # The top 50 of every subgenre are settled above; now add the extras.
+    top50_ids = set(selected_ranks.keys())
+    extra_candidates = [
+        c
+        for c in candidates
+        if c["votes"] >= PRIMARY_MIN_VOTES and c["id"] not in top50_ids
+    ]
+    extra_candidates.sort(key=lambda c: (-c["rawRating"], -c["votes"], c["id"]))
+    extras = extra_candidates[:extra]
+    atlas_ids = top50_ids | {c["id"] for c in extras}
+    candidates_by_id = {c["id"]: c for c in candidates}
+
+    # Films in the Atlas that match a subgenre outside its top 50 join it
+    # after place 50, ordered by weighted score.
+    for entry in subgenre_outputs:
+        sub_id = entry["id"]
+        top_ids = list(entry["movieIds"])
+        top_id_set = set(top_ids)
+        after_pool = []
+        for candidate in candidates:
+            cid = candidate["id"]
+            if cid not in atlas_ids or cid in top_id_set:
+                continue
+            if evaluations[(cid, sub_id)]["matched"]:
+                after_pool.append(candidate)
+        after_pool.sort(
+            key=lambda c: _rank_key_from_values(c["weighted"], c["votes"], c["id"])
+        )
+        for offset, candidate in enumerate(after_pool, start=len(top_ids) + 1):
+            selected_ranks.setdefault(candidate["id"], {})[sub_id] = offset
+        after_report = []
+        override_info = subgenre_override_info.get(sub_id, {})
+        for offset, candidate in enumerate(after_pool, start=len(top_ids) + 1):
+            evaluation = evaluations[(candidate["id"], sub_id)]
+            match_info = {
+                "id": candidate["id"],
+                "title": candidate["title"],
+                "rank": offset,
+                "weighted": candidate["weighted"],
+                "matchedKeywords": sorted(
+                    set(evaluation["strong"]) | set(evaluation["support"])
+                ),
+                "matchedGenres": list(evaluation["genres"]),
+                "matchedBy": list(evaluation["reasons"]),
+            }
+            if candidate["id"] in override_info:
+                match_info["override"] = True
+                match_info["reason"] = override_info[candidate["id"]]
+            else:
+                match_info["override"] = False
+                match_info["reason"] = None
+            after_report.append(match_info)
+        full_ids = top_ids + [c["id"] for c in after_pool]
+        entry["movieIds"] = full_ids
+        entry["count"] = len(full_ids)
+        report_subgenres[sub_id]["count"] = len(full_ids)
+        report_subgenres[sub_id]["after50"] = after_report
 
     # Record overrides that applied to eligible movies.
     for candidate in sorted(candidates, key=lambda c: c["id"]):
@@ -783,13 +849,19 @@ def build_dataset(
                 }
             )
 
-    candidates_by_id = {c["id"]: c for c in candidates}
-    union_ids = set(selected_ranks.keys())
+    union_ids = atlas_ids
     ordered_union = sorted(
         (candidates_by_id[mid] for mid in union_ids),
         key=lambda c: _rank_key_from_values(c["weighted"], c["votes"], c["id"]),
     )
     overall_ranks = {candidate["id"]: index for index, candidate in enumerate(ordered_union, start=1)}
+    rating_ordered = sorted(
+        (candidates_by_id[mid] for mid in union_ids),
+        key=lambda c: (-c["rawRating"], -c["votes"], c["id"]),
+    )
+    rating_ranks = {
+        candidate["id"]: index for index, candidate in enumerate(rating_ordered, start=1)
+    }
 
     used_fetch_times: list[datetime] = []
     movies_output: list[dict[str, Any]] = []
@@ -802,10 +874,11 @@ def build_dataset(
         if imdb is None:
             imdb = raw.get("imdb_id")
         imdb_id = imdb.strip() if isinstance(imdb, str) and imdb.strip() else None
+        movie_all_ranks = selected_ranks.get(movie_id, {})
         subs_in_order = [
-            entry["id"] for entry in subgenre_outputs if entry["id"] in selected_ranks[movie_id]
+            entry["id"] for entry in subgenre_outputs if entry["id"] in movie_all_ranks
         ]
-        movie_ranks = {sub_id: selected_ranks[movie_id][sub_id] for sub_id in subs_in_order}
+        movie_ranks = {sub_id: movie_all_ranks[sub_id] for sub_id in subs_in_order}
         overview = raw.get("overview")
         tagline = raw.get("tagline")
         movie = {
@@ -819,6 +892,7 @@ def build_dataset(
             "votes": candidate["votes"],
             "weighted": candidate["weighted"],
             "overallRank": overall_ranks[movie_id],
+            "ratingRank": rating_ranks[movie_id],
             "overview": overview if isinstance(overview, str) else "",
             "tagline": tagline if isinstance(tagline, str) else "",
             "directors": directors,
@@ -850,6 +924,10 @@ def build_dataset(
             "c": round(c_raw, 3),
             "formula": RANKING_FORMULA,
         },
+        "added": {
+            "count": len(extras),
+            "minVotes": PRIMARY_MIN_VOTES,
+        },
         "subgenres": subgenre_outputs,
         "movies": movies_output,
     }
@@ -868,6 +946,16 @@ def build_dataset(
             keyword_counts.items(), key=lambda item: (-item[1], item[0])
         )[:300]
     ]
+    no_subgenre = [
+        {
+            "id": candidate["id"],
+            "title": candidate["title"],
+            "ratingRank": rating_ranks[candidate["id"]],
+            "weighted": candidate["weighted"],
+        }
+        for candidate in ordered_union
+        if not selected_ranks.get(candidate["id"])
+    ]
 
     report = {
         "schema": 1,
@@ -881,6 +969,13 @@ def build_dataset(
             "eligibleWith500Votes": len(eligible_500),
         },
         "subgenres": report_subgenres,
+        "added": {
+            "count": len(extras),
+            "requested": extra,
+            "minVotes": PRIMARY_MIN_VOTES,
+            "movieIds": [c["id"] for c in extras],
+        },
+        "noSubgenre": no_subgenre,
         "overridesApplied": overrides_applied,
         "unmatchedKeywords": unmatched_keywords,
     }
@@ -895,12 +990,15 @@ def build_movies(
     report_path: Path | None = None,
     *,
     now: datetime | None = None,
+    extra: int = DEFAULT_EXTRA,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     raw_rules = json_load_file(rules_path, "rules file")
     raw_overrides = None
     if overrides_path is not None and Path(overrides_path).exists():
         raw_overrides = json_load_file(overrides_path, "overrides file")
-    dataset, report = build_dataset(cache_dir, raw_rules, raw_overrides, now=now)
+    dataset, report = build_dataset(
+        cache_dir, raw_rules, raw_overrides, now=now, extra=extra
+    )
     if out_path is not None:
         atomic_write_text(Path(out_path), format_dataset_json(dataset))
     if report_path is not None:
@@ -935,6 +1033,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=str(PROJECT_ROOT / ".cache" / "build-report.json"),
         help="build report JSON (default: .cache/build-report.json)",
     )
+    parser.add_argument(
+        "--extra",
+        type=int,
+        default=DEFAULT_EXTRA,
+        help=f"number of extra films to add beyond the top-50 lists (default: {DEFAULT_EXTRA})",
+    )
     return parser
 
 
@@ -951,6 +1055,7 @@ def main(argv: list[str] | None = None) -> int:
             overrides_path,
             Path(args.out),
             Path(args.report),
+            extra=args.extra,
         )
     except BuildError as exc:
         print(f"Error: {exc}", file=sys.stderr)
@@ -960,7 +1065,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(
         f"Built {len(dataset['movies'])} movie(s) in {len(dataset['subgenres'])} subgenre(s); "
-        f"eligible candidates: {report['eligible']}"
+        f"eligible candidates: {report['eligible']}; added: {dataset['added']['count']}"
     )
     for subgenre in dataset["subgenres"]:
         print(

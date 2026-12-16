@@ -9,6 +9,7 @@ export const THEMES = [
 export const SORT_KEYS = ["weighted", "rating", "votes", "year", "runtime", "title", "mine"];
 export const DEFAULT_SORT = "weighted";
 export const PAGE_SIZE = 60;
+export const RANK_PAGE_SIZE = 100;
 export const MAX_COMPARE = 4;
 export const USER_KEY = "sfa.user";
 export const COMPARE_KEY = "sfa.compare";

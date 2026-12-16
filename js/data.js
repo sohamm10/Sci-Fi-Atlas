@@ -45,6 +45,7 @@ function buildArchive(raw, editorial, report) {
       votes: Number(movie.votes) || 0,
       weighted: Number(movie.weighted) || 0,
       overallRank: Number(movie.overallRank) || 0,
+      ratingRank: Number(movie.ratingRank) || 0,
       subgenres: Array.isArray(movie.subgenres) ? movie.subgenres.map(String) : [],
       directors: Array.isArray(movie.directors) ? movie.directors.filter((item) => typeof item === "string") : [],
       cast: Array.isArray(movie.cast) ? movie.cast.slice(0, 8) : []

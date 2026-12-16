@@ -110,13 +110,17 @@
 [data-theme="orbital-white"] .btn-primary,
 [data-theme="orbital-white"] .btn[aria-pressed="true"],
 [data-theme="orbital-white"] .btn-icon[aria-pressed="true"],
-[data-theme="orbital-white"] .btn-seg[aria-pressed="true"] {
+[data-theme="orbital-white"] .btn-seg[aria-pressed="true"],
+[data-theme="orbital-white"] .rank-page-link[aria-current="page"],
+[data-theme="orbital-white"] .rank-page-link[aria-current="page"]:hover {
   background: var(--accent-2);
   color: var(--ink);
   border-color: var(--ink);
 }
 
 [data-theme="orbital-white"] .movie-card,
+[data-theme="orbital-white"] .podium-card,
+[data-theme="orbital-white"] .rankings-bar,
 [data-theme="orbital-white"] #filter-panel,
 [data-theme="orbital-white"] .table-wrap,
 [data-theme="orbital-white"] .compare-table-wrap {

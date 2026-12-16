@@ -14,6 +14,7 @@ from typing import Any
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
 EXPECTED_IMAGE_BASE = "https://image.tmdb.org/t/p/"
+TOP_N = 50
 
 TOP_LEVEL_KEYS = (
     "schema",
@@ -22,6 +23,7 @@ TOP_LEVEL_KEYS = (
     "source",
     "imageBase",
     "ranking",
+    "added",
     "subgenres",
     "movies",
 )
@@ -36,6 +38,7 @@ MOVIE_KEYS = (
     "votes",
     "weighted",
     "overallRank",
+    "ratingRank",
     "overview",
     "tagline",
     "directors",
@@ -234,6 +237,23 @@ def validate_data(
         if not isinstance(formula, str) or not formula.strip():
             errors.append("ranking.formula must be a non-empty string")
 
+    added = data.get("added")
+    added_count: int | None = None
+    if not isinstance(added, dict):
+        errors.append("added must be an object")
+    else:
+        for key in ("count", "minVotes"):
+            if key not in added:
+                errors.append(f"added is missing key: {key}")
+        count_raw = added.get("count")
+        if not _is_int(count_raw) or count_raw < 0:
+            errors.append("added.count must be a non-negative integer")
+        else:
+            added_count = count_raw
+        added_min_votes = added.get("minVotes")
+        if not _is_int(added_min_votes) or added_min_votes != 500:
+            errors.append("added.minVotes must be the integer 500")
+
     # ---- movies ---------------------------------------------------------
     movies_raw = data.get("movies")
     if not isinstance(movies_raw, list):
@@ -347,6 +367,11 @@ def validate_data(
             if not _is_int(overall_rank) or overall_rank < 1:
                 errors.append(f"{label}: overallRank must be a positive integer")
 
+        rating_rank = movie.get("ratingRank")
+        if "ratingRank" in movie:
+            if not _is_int(rating_rank) or rating_rank < 1:
+                errors.append(f"{label}: ratingRank must be a positive integer")
+
         for text_key in ("overview", "tagline"):
             if text_key in movie and not isinstance(movie.get(text_key), str):
                 errors.append(f"{label}: {text_key} must be a string")
@@ -405,8 +430,6 @@ def validate_data(
                 errors.append(f"{label}: subgenres must be a list of strings")
             else:
                 valid_subgenre_list = True
-                if not movie_subgenres:
-                    errors.append(f"{label}: subgenres must have at least one entry")
                 if len(set(movie_subgenres)) != len(movie_subgenres):
                     errors.append(f"{label}: subgenres contains duplicate ids")
 
@@ -415,8 +438,6 @@ def validate_data(
             if not isinstance(movie_ranks, dict):
                 errors.append(f"{label}: ranks must be an object")
             else:
-                if not movie_ranks:
-                    errors.append(f"{label}: ranks must have at least one entry")
                 for rank_key_name, rank_value in movie_ranks.items():
                     if not isinstance(rank_key_name, str):
                         errors.append(f"{label}: ranks keys must be strings")
@@ -437,6 +458,10 @@ def validate_data(
                             f"{label}: ranks has entries not in subgenres: "
                             f"{sorted(rank_set - sub_set)}"
                         )
+                if valid_subgenre_list and bool(movie_subgenres) != bool(movie_ranks):
+                    errors.append(
+                        f"{label}: subgenres and ranks must both be empty or both be non-empty"
+                    )
 
         if (
             _is_int(movie_id)
@@ -458,6 +483,7 @@ def validate_data(
         errors.append("subgenres must be a list")
         subgenres_raw = []
     subgenre_map: dict[str, dict[str, Any]] = {}
+    top50_ids: set[int] = set()
 
     for index, subgenre in enumerate(subgenres_raw):
         if not isinstance(subgenre, dict):
@@ -515,11 +541,13 @@ def validate_data(
             for position, movie_id in enumerate(movie_ids, start=1):
                 if not _is_int(movie_id):
                     continue
+                if position <= TOP_N:
+                    top50_ids.add(movie_id)
                 movie = movie_map.get(movie_id)
                 if movie is None:
                     errors.append(f"{label}: references missing movie id {movie_id}")
                     continue
-                if min_votes_valid:
+                if min_votes_valid and position <= TOP_N:
                     movie_votes = movie.get("votes")
                     if _is_int(movie_votes) and movie_votes < min_votes:
                         errors.append(
@@ -542,27 +570,33 @@ def validate_data(
                         errors.append(
                             f"{label}: movie {movie_id} rank {stored_rank} does not match list position {position}"
                         )
-            # Sorted check: weighted desc, votes desc, id asc.
-            sort_keys = []
-            all_keys_ok = True
-            for movie_id in movie_ids:
-                if not _is_int(movie_id):
-                    all_keys_ok = False
-                    break
-                movie = movie_map.get(movie_id)
-                if movie is None:
-                    continue
-                key = _rank_key(movie)
-                if key is None:
-                    all_keys_ok = False
-                    break
-                sort_keys.append(key)
-            if all_keys_ok and any(
-                sort_keys[i] > sort_keys[i + 1] for i in range(len(sort_keys) - 1)
-            ):
-                errors.append(
-                    f"{label}: movieIds is not sorted by weighted desc, votes desc, id asc"
-                )
+            # Sorted check: weighted desc, votes desc, id asc, separately
+            # within places 1-50 and within places 51+.
+            segments = [(movie_ids[:TOP_N], "places 1-50")]
+            if len(movie_ids) > TOP_N:
+                segments.append((movie_ids[TOP_N:], "places 51+"))
+            for segment_ids, segment_label in segments:
+                sort_keys = []
+                all_keys_ok = True
+                for movie_id in segment_ids:
+                    if not _is_int(movie_id):
+                        all_keys_ok = False
+                        break
+                    movie = movie_map.get(movie_id)
+                    if movie is None:
+                        continue
+                    key = _rank_key(movie)
+                    if key is None:
+                        all_keys_ok = False
+                        break
+                    sort_keys.append(key)
+                if all_keys_ok and any(
+                    sort_keys[i] > sort_keys[i + 1] for i in range(len(sort_keys) - 1)
+                ):
+                    errors.append(
+                        f"{label}: movieIds is not sorted by weighted desc, votes desc, "
+                        f"id asc ({segment_label})"
+                    )
 
     # ---- subgenres <-> movie ranks/membership both ways -----------------
     for movie_id, movie in movie_map.items():
@@ -581,6 +615,15 @@ def validate_data(
                 errors.append(
                     f"movie {movie_id}: lists subgenre {sub_id!r} but is not in its movieIds"
                 )
+
+    # ---- added.count ----------------------------------------------------
+    if added_count is not None:
+        expected_added = sum(1 for movie_id in movie_map if movie_id not in top50_ids)
+        if added_count != expected_added:
+            errors.append(
+                f"added.count {added_count} does not match {expected_added} film(s) "
+                "outside the top-50 lists"
+            )
 
     # ---- overallRank 1..n, no gaps, order matches ranking rule ----------
     ranked_movies: list[tuple[int, dict[str, Any]]] = []
@@ -610,6 +653,40 @@ def validate_data(
                 errors.append(
                     "overallRank order does not match weighted desc, votes desc, id asc"
                 )
+
+    # ---- ratingRank 1..n, no gaps, displayed rating non-increasing ------
+    rating_ranked_movies: list[tuple[int, dict[str, Any]]] = []
+    for movie in movies_raw:
+        if not isinstance(movie, dict):
+            continue
+        rank = movie.get("ratingRank")
+        if _is_int(rank):
+            rating_ranked_movies.append((rank, movie))
+    if rating_ranked_movies:
+        rating_rank_values = [rank for rank, _ in rating_ranked_movies]
+        expected_count = len(movies_raw)
+        if len(set(rating_rank_values)) != len(rating_rank_values):
+            errors.append("ratingRank contains duplicate values")
+        if set(rating_rank_values) != set(range(1, expected_count + 1)):
+            errors.append(
+                f"ratingRank must be 1..{expected_count} with no gaps (got "
+                f"{min(rating_rank_values)}..{max(rating_rank_values)})"
+            )
+        ordered_by_rating = sorted(rating_ranked_movies, key=lambda item: item[0])
+        for (_, previous), (_, current) in zip(
+            ordered_by_rating, ordered_by_rating[1:]
+        ):
+            previous_rating = previous.get("rating")
+            current_rating = current.get("rating")
+            if (
+                _is_num(previous_rating)
+                and _is_num(current_rating)
+                and float(current_rating) > float(previous_rating) + 1e-9
+            ):
+                errors.append(
+                    "ratingRank order does not match non-increasing displayed rating"
+                )
+                break
 
     # ---- secret-looking strings ----------------------------------------
     scan_text = raw_text
@@ -675,6 +752,19 @@ def main(argv: list[str] | None = None) -> int:
         data, allow_sample=args.allow_sample, raw_text=raw_text
     )
 
+    no_subgenre_count = 0
+    if isinstance(data, dict) and isinstance(data.get("movies"), list):
+        print(f"Total: {len(data['movies'])} film(s)")
+        for movie in data["movies"]:
+            if (
+                isinstance(movie, dict)
+                and isinstance(movie.get("subgenres"), list)
+                and not movie["subgenres"]
+            ):
+                no_subgenre_count += 1
+    else:
+        print("Total: unavailable")
+
     if isinstance(data, dict) and isinstance(data.get("subgenres"), list):
         for subgenre in data["subgenres"]:
             if not isinstance(subgenre, dict):
@@ -692,6 +782,7 @@ def main(argv: list[str] | None = None) -> int:
             print(line)
     else:
         print("subgenres: unavailable")
+    print(f"Films with no subgenre: {no_subgenre_count}")
 
     for warning in warnings:
         print(f"WARNING: {warning}")

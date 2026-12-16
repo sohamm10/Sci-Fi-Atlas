@@ -26,6 +26,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  min-width: 0;
   min-height: 44px;
   font-family: var(--font-display);
   font-weight: var(--display-weight);
@@ -44,6 +45,7 @@
 
 .site-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem;
 }
@@ -87,6 +89,7 @@ main#main {
 .home-section,
 .edition-strip,
 .browse-layout,
+.rankings-shell,
 .movie-dossier,
 .compare-picker,
 .compare-table-wrap,
@@ -349,6 +352,45 @@ main#main {
 }
 
 /* ==========================================================================
+   RANKINGS VIEW — Editorial Podium, Controls Bar & Full Table
+   ========================================================================== */
+
+.rankings-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2rem;
+  align-items: end;
+}
+
+.rankings-intro {
+  margin-top: 0.5rem;
+  max-width: 52ch;
+  color: var(--ink-muted);
+}
+
+.rankings-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.rankings-podium {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.movie-ranks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  align-items: baseline;
+}
+
+/* ==========================================================================
    MOVIE VIEW — Backdrop, Overlapping Poster, Readable 65ch Plot & Notes
    ========================================================================== */
 
@@ -601,6 +643,31 @@ main#main {
   .movie-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.1rem;
+  }
+
+  .rankings-header {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .rankings-summary {
+    text-align: right;
+    justify-items: end;
+    display: grid;
+  }
+
+  .rankings-podium {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .rankings-podium > :nth-child(1) {
+    grid-column: 1 / -1;
+    min-height: clamp(19rem, 34vw, 27rem);
+  }
+
+  .rankings-podium > :nth-child(2),
+  .rankings-podium > :nth-child(3) {
+    min-height: clamp(14rem, 22vw, 18.5rem);
   }
 
   .movie-dossier {

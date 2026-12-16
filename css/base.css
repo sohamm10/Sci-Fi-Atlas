@@ -323,6 +323,11 @@ textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+
+  .subgenre-tile:hover .tile-frame img,
+  .podium-card:hover .podium-backdrop img {
+    transform: none !important;
+  }
 }
 
 /* Print-safe defaults */
@@ -351,6 +356,9 @@ textarea {
   .site-nav,
   .btn-themes,
   .browse-rail,
+  .rankings-bar,
+  .rank-pages,
+  .rank-col-actions,
   .card-actions,
   .movie-actions,
   .notes-form,
@@ -361,19 +369,23 @@ textarea {
     display: none !important;
   }
 
-  .hero {
+  .hero,
+  .podium-card {
     min-height: auto !important;
     color: #111111 !important;
   }
 
   .hero-backdrop,
   .hero-scrim,
+  .podium-backdrop,
+  .podium-scrim,
   .movie-hero,
   .tile-scrim {
     display: none !important;
   }
 
   .movie-card,
+  .podium-card,
   .top-item,
   .subgenre-tile,
   tr {

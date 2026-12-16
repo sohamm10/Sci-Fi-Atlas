@@ -35,7 +35,7 @@ function valueFor(key, movie, store, archive) {
   if (key === "director") return { text: director(movie), value: null };
   if (key === "subgenres") {
     const names = movie.subgenres.map((id) => archive.subgenreById.get(id)?.name).filter(Boolean);
-    return { text: names.join(", "), value: null };
+    return { text: names.length ? names.join(", ") : "—", value: null };
   }
   if (key === "mine") {
     const rating = getMine(movie.id).rating;

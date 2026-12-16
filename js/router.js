@@ -10,7 +10,13 @@ export function parseRoute(hash = window.location.hash) {
   const value = hash.startsWith("#") ? hash.slice(1) : hash;
   if (value === "" || value === "/") return { name: "home", key: "home" };
   if (!value.startsWith("/")) return null;
+  if (value === "/favorites") return { name: "favorites", key: "favorites" };
   if (value === "/making-of") return { name: "making-of", key: "making-of" };
+  if (value.startsWith("/rankings")) {
+    const [path, search = ""] = value.split("?", 2);
+    if (path !== "/rankings") return { name: "not-found", key: "not-found" };
+    return { name: "rankings", key: "rankings", search: new URLSearchParams(search) };
+  }
   if (value.startsWith("/browse")) {
     const [path, search = ""] = value.split("?", 2);
     if (path !== "/browse") return { name: "not-found", key: "not-found" };
@@ -58,7 +64,7 @@ function handlePopState(event) {
   const previous = parseRoute(lastHash);
   const next = parseRoute(window.location.hash);
   beforeRoute();
-  emitRoute({ focus: next?.name !== "browse" || previous?.name !== "browse", restore: true });
+  emitRoute({ focus: !["browse", "rankings"].includes(next?.name) || previous?.name !== next?.name, restore: true });
   const scroll = Number(event.state?.__sfaScroll);
   window.requestAnimationFrame(() => window.scrollTo(0, Number.isFinite(scroll) ? scroll : 0));
 }
@@ -69,7 +75,7 @@ function handleHashChange() {
   const next = parseRoute(hash);
   if (!next) return;
   const previous = parseRoute(lastHash);
-  emitRoute({ focus: next.name !== "browse" || previous?.name !== "browse", restore: false });
+  emitRoute({ focus: !["browse", "rankings"].includes(next.name) || previous?.name !== next.name, restore: false });
   window.requestAnimationFrame(() => window.scrollTo(0, 0));
 }
 

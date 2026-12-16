@@ -250,9 +250,10 @@
  "13648": {
   "add": [],
   "remove": [
-   "post-apocalyptic"
+   "post-apocalyptic",
+   "dystopian"
   ],
-  "reason": "-post-apocalyptic: society has not ended in the story"
+  "reason": "-post-apocalyptic: society has not ended in the story; -dystopian: oppressive society is not the subject"
  },
  "644": {
   "add": [],
@@ -351,9 +352,10 @@
  "841": {
   "add": [],
   "remove": [
-   "kaiju-monsters"
+   "kaiju-monsters",
+   "dystopian"
   ],
-  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre; -dystopian: oppressive society is not the subject"
  },
  "9426": {
   "add": [],
@@ -384,11 +386,13 @@
   "reason": "-sci-fi-comedy: not primarily a comedy"
  },
  "687163": {
-  "add": [],
+  "add": [
+   "alien-contact"
+  ],
   "remove": [
    "sci-fi-comedy"
   ],
-  "reason": "-sci-fi-comedy: not primarily a comedy"
+  "reason": "-sci-fi-comedy: not primarily a comedy; +alien-contact: meeting or fighting alien life is the subject"
  },
  "1927": {
   "add": [],
@@ -445,5 +449,1013 @@
   ],
   "remove": [],
   "reason": "+kaiju-monsters: creature film"
+ },
+ "118340": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [],
+  "reason": "+space-opera: adventure across many worlds"
+ },
+ "283995": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [],
+  "reason": "+space-opera: adventure across many worlds"
+ },
+ "76600": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [],
+  "reason": "+space-opera: adventure across many worlds"
+ },
+ "49529": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [],
+  "reason": "+space-opera: adventure across many worlds"
+ },
+ "9016": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [],
+  "reason": "+space-opera: adventure across many worlds"
+ },
+ "192577": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [],
+  "reason": "+space-opera: adventure across many worlds"
+ },
+ "105077": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [],
+  "reason": "+space-opera: adventure across many worlds"
+ },
+ "13001": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [],
+  "reason": "+space-opera: adventure across many worlds"
+ },
+ "849": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [],
+  "reason": "+space-opera: adventure across many worlds"
+ },
+ "7450": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "+space-opera: adventure across many worlds; -dystopian: oppressive society is not the subject"
+ },
+ "87421": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "+space-opera: adventure across many worlds; -dystopian: oppressive society is not the subject"
+ },
+ "8069": {
+  "add": [
+   "space-opera"
+  ],
+  "remove": [],
+  "reason": "+space-opera: adventure across many worlds"
+ },
+ "869": {
+  "add": [],
+  "remove": [
+   "space-opera"
+  ],
+  "reason": "-space-opera: not a story across many worlds"
+ },
+ "11260": {
+  "add": [],
+  "remove": [
+   "space-opera"
+  ],
+  "reason": "-space-opera: not a story across many worlds"
+ },
+ "8870": {
+  "add": [],
+  "remove": [
+   "space-opera"
+  ],
+  "reason": "-space-opera: not a story across many worlds"
+ },
+ "533533": {
+  "add": [
+   "cyberpunk"
+  ],
+  "remove": [],
+  "reason": "+cyberpunk: set inside a digital world"
+ },
+ "240832": {
+  "add": [],
+  "remove": [
+   "time-travel",
+   "ai-robots"
+  ],
+  "reason": "-time-travel: no travel through time; -ai-robots: no artificial mind at the centre"
+ },
+ "1738": {
+  "add": [],
+  "remove": [
+   "time-travel"
+  ],
+  "reason": "-time-travel: no travel through time"
+ },
+ "10153": {
+  "add": [],
+  "remove": [
+   "time-travel"
+  ],
+  "reason": "-time-travel: no travel through time"
+ },
+ "10796": {
+  "add": [],
+  "remove": [
+   "time-travel"
+  ],
+  "reason": "-time-travel: no travel through time"
+ },
+ "11379": {
+  "add": [],
+  "remove": [
+   "time-travel"
+  ],
+  "reason": "-time-travel: no travel through time"
+ },
+ "74": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "72190": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "87101": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "296": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "534": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "290859": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "8077": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "8078": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "1576": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "1577": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "7737": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "71679": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "35791": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "173897": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "460458": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "133121": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "2787": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "2789": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "19898": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "848326": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "412656": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "72710": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "299687": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "335866": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "43933": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "11683": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "287424": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "2114": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "476926": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "1687": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "193687": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "739413": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "41428": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "8974": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "334538": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "384798": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "811": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "991": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "1946": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "26662": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "523936": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "174675": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "1090": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "254302": {
+  "add": [
+   "dystopian"
+  ],
+  "remove": [],
+  "reason": "+dystopian: built around a controlling or failing society"
+ },
+ "301875": {
+  "add": [
+   "dystopian"
+  ],
+  "remove": [],
+  "reason": "+dystopian: built around a controlling or failing society"
+ },
+ "619264": {
+  "add": [
+   "dystopian"
+  ],
+  "remove": [],
+  "reason": "+dystopian: built around a controlling or failing society"
+ },
+ "339988": {
+  "add": [
+   "dystopian"
+  ],
+  "remove": [],
+  "reason": "+dystopian: built around a controlling or failing society"
+ },
+ "1140066": {
+  "add": [
+   "dystopian"
+  ],
+  "remove": [],
+  "reason": "+dystopian: built around a controlling or failing society"
+ },
+ "932420": {
+  "add": [
+   "dystopian"
+  ],
+  "remove": [],
+  "reason": "+dystopian: built around a controlling or failing society"
+ },
+ "14161": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: a disaster or other setting, not life after the collapse"
+ },
+ "274855": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic",
+   "ai-robots"
+  ],
+  "reason": "-post-apocalyptic: a disaster or other setting, not life after the collapse; -ai-robots: no artificial mind at the centre"
+ },
+ "406759": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: a disaster or other setting, not life after the collapse"
+ },
+ "9482": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: a disaster or other setting, not life after the collapse"
+ },
+ "410199": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: a disaster or other setting, not life after the collapse"
+ },
+ "721625": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: a disaster or other setting, not life after the collapse"
+ },
+ "664574": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: a disaster or other setting, not life after the collapse"
+ },
+ "302349": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: a disaster or other setting, not life after the collapse"
+ },
+ "9804": {
+  "add": [
+   "post-apocalyptic"
+  ],
+  "remove": [],
+  "reason": "+post-apocalyptic: life after the collapse"
+ },
+ "976720": {
+  "add": [
+   "post-apocalyptic"
+  ],
+  "remove": [],
+  "reason": "+post-apocalyptic: life after the collapse"
+ },
+ "441183": {
+  "add": [
+   "post-apocalyptic"
+  ],
+  "remove": [],
+  "reason": "+post-apocalyptic: life after the collapse"
+ },
+ "840464": {
+  "add": [
+   "post-apocalyptic"
+  ],
+  "remove": [],
+  "reason": "+post-apocalyptic: life after the collapse"
+ },
+ "44912": {
+  "add": [],
+  "remove": [
+   "alien-contact"
+  ],
+  "reason": "-alien-contact: aliens are not the subject"
+ },
+ "8836": {
+  "add": [],
+  "remove": [
+   "alien-contact"
+  ],
+  "reason": "-alien-contact: aliens are not the subject"
+ },
+ "37686": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "97370": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "44833": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "15512": {
+  "add": [
+   "alien-contact",
+   "sci-fi-comedy"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject; +sci-fi-comedy: comedy drives the story"
+ },
+ "46529": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "1242898": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "167": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "9663": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "560144": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "70981": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "395992": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "300668": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "39513": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "1022787": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "395": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "60935": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "9348": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "9035": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "10328": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "238603": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "9872": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "13836": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "636706": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "593": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "2103": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "265016": {
+  "add": [
+   "alien-contact"
+  ],
+  "remove": [],
+  "reason": "+alien-contact: meeting or fighting alien life is the subject"
+ },
+ "6795": {
+  "add": [],
+  "remove": [
+   "ai-robots"
+  ],
+  "reason": "-ai-robots: no artificial mind at the centre"
+ },
+ "10803": {
+  "add": [],
+  "remove": [
+   "ai-robots"
+  ],
+  "reason": "-ai-robots: no artificial mind at the centre"
+ },
+ "8766": {
+  "add": [],
+  "remove": [
+   "ai-robots"
+  ],
+  "reason": "-ai-robots: no artificial mind at the centre"
+ },
+ "268896": {
+  "add": [],
+  "remove": [
+   "ai-robots"
+  ],
+  "reason": "-ai-robots: no artificial mind at the centre"
+ },
+ "38582": {
+  "add": [],
+  "remove": [
+   "ai-robots"
+  ],
+  "reason": "-ai-robots: no artificial mind at the centre"
+ },
+ "6593": {
+  "add": [],
+  "remove": [
+   "ai-robots"
+  ],
+  "reason": "-ai-robots: no artificial mind at the centre"
+ },
+ "1184918": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "38356": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "698687": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "1857": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "9928": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "16577": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "9296": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "84329": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "19959": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "11966": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "523777": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "438590": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "522402": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "838240": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "482321": {
+  "add": [
+   "ai-robots"
+  ],
+  "remove": [],
+  "reason": "+ai-robots: robots or artificial minds at the centre"
+ },
+ "14248": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "273271": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "9890": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "54433": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "60159": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "59480": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "12561": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "18289": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "15766": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "36243": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "39464": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not made to frighten"
+ },
+ "545611": {
+  "add": [
+   "sci-fi-comedy"
+  ],
+  "remove": [],
+  "reason": "+sci-fi-comedy: comedy drives the story"
  }
 }

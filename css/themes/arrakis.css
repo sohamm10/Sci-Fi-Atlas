@@ -91,6 +91,11 @@
 [data-theme="arrakis"] .tile-name,
 [data-theme="arrakis"] .top-rank,
 [data-theme="arrakis"] .top-title,
+[data-theme="arrakis"] .podium-rank,
+[data-theme="arrakis"] .podium-title,
+[data-theme="arrakis"] .rank-col-rank,
+[data-theme="arrakis"] .rank-title-link,
+[data-theme="arrakis"] .rankings-count,
 [data-theme="arrakis"] .compare-title {
   font-stretch: 125%;
   font-variation-settings: "wdth" 125;
@@ -105,7 +110,8 @@
   padding: 0.95rem;
 }
 
-[data-theme="arrakis"] .movie-grid {
+[data-theme="arrakis"] .movie-grid,
+[data-theme="arrakis"] .rankings-podium {
   gap: 1.35rem;
 }
 

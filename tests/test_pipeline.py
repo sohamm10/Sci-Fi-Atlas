@@ -182,6 +182,7 @@ class TempCase(unittest.TestCase):
         fetch_times=None,
         write_outputs=True,
         name="build",
+        extra=None,
     ):
         rules = DEFAULT_RULES if rules is None else rules
         cache = self.write_cache(movies, fetch_times, name=f"{name}-cache")
@@ -193,12 +194,16 @@ class TempCase(unittest.TestCase):
             )
         out_path = self.tmp / f"{name}-movies.json"
         report_path = self.tmp / f"{name}-report.json"
+        kwargs = {}
+        if extra is not None:
+            kwargs["extra"] = extra
         dataset, report = build_movies.build_movies(
             cache,
             rules_path,
             overrides_path,
             out_path if write_outputs else None,
             report_path if write_outputs else None,
+            **kwargs,
         )
         return dataset, report, out_path, report_path
 
@@ -578,11 +583,10 @@ class BuildTests(TempCase):
         by_id = {movie["id"]: movie for movie in dataset["movies"]}
         self.assertIn("space-opera", by_id[1]["subgenres"])
         self.assertIn("space-opera", by_id[2]["subgenres"])
-        self.assertNotIn(3, by_id)
-        self.assertNotIn(4, by_id)
-        self.assertNotIn(5, by_id)
-        self.assertNotIn(6, by_id)
-        self.assertNotIn(7, by_id)
+        for movie_id in (3, 4, 5, 6, 7):
+            self.assertIn(movie_id, by_id)
+            self.assertEqual(by_id[movie_id]["subgenres"], [])
+            self.assertEqual(by_id[movie_id]["ranks"], {})
         self.assertIn("cyberpunk", by_id[8]["subgenres"])
 
         space = {entry["id"]: entry for entry in dataset["subgenres"]}["space-opera"]
@@ -629,7 +633,9 @@ class BuildTests(TempCase):
         }
         dataset, report, _, _ = self.run_build(movies, overrides=overrides)
         by_id = {movie["id"]: movie for movie in dataset["movies"]}
-        self.assertNotIn(1, by_id)
+        self.assertIn(1, by_id)
+        self.assertEqual(by_id[1]["subgenres"], [])
+        self.assertEqual(by_id[1]["ranks"], {})
         self.assertEqual(by_id[2]["subgenres"], ["space-opera"])
         self.assertEqual(set(by_id[2]["ranks"].keys()), {"space-opera"})
         self.assertEqual(by_id[3]["subgenres"], ["cyberpunk"])
@@ -702,7 +708,8 @@ class BuildTests(TempCase):
         dataset2, report2, _, _ = self.run_build(many, name="many")
         sub2 = dataset2["subgenres"][0]
         self.assertEqual(sub2["minVotes"], 500)
-        self.assertEqual(sub2["count"], 50)
+        self.assertEqual(sub2["count"], 52)
+        self.assertEqual(sub2["movieIds"], list(range(100, 152)))
         self.assertNotIn(200, sub2["movieIds"])
         self.assertNotIn(201, sub2["movieIds"])
         counts = report2["subgenres"]["space-opera"]["counts"]
@@ -721,9 +728,9 @@ class BuildTests(TempCase):
         ]
         dataset, _, _, _ = self.run_build(movies, name="ties")
         sub = dataset["subgenres"][0]
-        self.assertEqual(sub["count"], 50)
+        self.assertEqual(sub["count"], 60)
         self.assertEqual(sub["minVotes"], 500)
-        self.assertEqual(sub["movieIds"], list(range(1, 51)))
+        self.assertEqual(sub["movieIds"], list(range(1, 61)))
         self.assertTrue(all(movie["weighted"] == 7.0 for movie in dataset["movies"]))
 
     def test_dedupe_across_subgenres_ranks_and_overall_rank(self):
@@ -850,6 +857,7 @@ class BuildTests(TempCase):
                 "votes",
                 "weighted",
                 "overallRank",
+                "ratingRank",
                 "overview",
                 "tagline",
                 "directors",
@@ -881,6 +889,258 @@ class BuildTests(TempCase):
         self.assertEqual(report2["unmatchedKeywords"][0]["keyword"], "kw000")
         self.assertEqual(report2["unmatchedKeywords"][-1]["keyword"], "kw299")
 
+    def test_extras_choice_order_fewer_than_n_and_parser_default(self):
+        movies = [
+            raw_movie(1, "Top A", rating=9.0, votes=1000, keywords=["space opera"]),
+            raw_movie(2, "Top B", rating=8.5, votes=1000, keywords=["space opera"]),
+            raw_movie(3, "Top C", rating=8.0, votes=1000, keywords=["space opera"]),
+            raw_movie(10, "Extra A", rating=7.04, votes=1000, keywords=["western"]),
+            raw_movie(11, "Extra B", rating=7.0, votes=2000, keywords=["western"]),
+            raw_movie(12, "Extra C", rating=7.0, votes=1000, keywords=["western"]),
+            raw_movie(13, "Extra D", rating=6.5, votes=500, keywords=["western"]),
+            raw_movie(14, "Too Few Votes", rating=9.5, votes=499, keywords=["western"]),
+        ]
+        dataset, report, _, _ = self.run_build(movies, extra=2, name="extras2")
+        self.assertEqual(dataset["added"], {"count": 2, "minVotes": 500})
+        by_id = {m["id"]: m for m in dataset["movies"]}
+        self.assertEqual(set(by_id), {1, 2, 3, 10, 11})
+        self.assertNotIn(14, by_id)
+        self.assertEqual(by_id[10]["subgenres"], [])
+        self.assertEqual(by_id[11]["subgenres"], [])
+        self.assertEqual(
+            {mid: movie["ratingRank"] for mid, movie in by_id.items()},
+            {1: 1, 2: 2, 3: 3, 10: 4, 11: 5},
+        )
+        self.assertEqual(report["added"]["count"], 2)
+        self.assertEqual(report["added"]["requested"], 2)
+        self.assertEqual(
+            {item["id"] for item in report["noSubgenre"]}, {10, 11}
+        )
+
+        dataset_all, report_all, _, _ = self.run_build(
+            movies, extra=10, name="extras_all"
+        )
+        self.assertEqual(dataset_all["added"], {"count": 4, "minVotes": 500})
+        by_id_all = {m["id"]: m for m in dataset_all["movies"]}
+        self.assertEqual(set(by_id_all), {1, 2, 3, 10, 11, 12, 13})
+        self.assertNotIn(14, by_id_all)
+        self.assertEqual(report_all["added"]["count"], 4)
+        self.assertEqual(report_all["added"]["requested"], 10)
+        self.assertEqual(
+            {mid: movie["ratingRank"] for mid, movie in by_id_all.items()},
+            {1: 1, 2: 2, 3: 3, 10: 4, 11: 5, 12: 6, 13: 7},
+        )
+
+        parser = build_movies.build_parser()
+        self.assertEqual(parser.parse_args([]).extra, 725)
+        self.assertEqual(parser.parse_args(["--extra", "7"]).extra, 7)
+
+    def test_top_fifty_unchanged_with_and_without_extras(self):
+        movies = [
+            raw_movie(
+                100 + i,
+                f"Film {i}",
+                rating=7.0 + (i % 7) * 0.1,
+                votes=500 + (i * 37) % 500,
+                keywords=["space opera"],
+            )
+            for i in range(55)
+        ]
+        without, report_without, _, _ = self.run_build(
+            movies, extra=0, name="noextras"
+        )
+        with_extras, report_with, _, _ = self.run_build(
+            movies, extra=5, name="withextras"
+        )
+        space_without = with_extras_space = None
+        for sub in without["subgenres"]:
+            if sub["id"] == "space-opera":
+                space_without = sub
+        for sub in with_extras["subgenres"]:
+            if sub["id"] == "space-opera":
+                with_extras_space = sub
+        self.assertEqual(without["added"], {"count": 0, "minVotes": 500})
+        self.assertEqual(with_extras["added"], {"count": 5, "minVotes": 500})
+        self.assertEqual(space_without["count"], 50)
+        self.assertEqual(with_extras_space["count"], 55)
+        self.assertEqual(
+            space_without["movieIds"], with_extras_space["movieIds"][:50]
+        )
+        self.assertEqual(with_extras_space["minVotes"], space_without["minVotes"])
+        self.assertEqual(
+            report_without["subgenres"]["space-opera"]["selected"],
+            report_with["subgenres"]["space-opera"]["selected"],
+        )
+        after = report_with["subgenres"]["space-opera"]["after50"]
+        self.assertEqual(len(after), 5)
+        self.assertEqual(
+            [item["rank"] for item in after], [51, 52, 53, 54, 55]
+        )
+        self.assertEqual(
+            [item["id"] for item in after], with_extras_space["movieIds"][50:]
+        )
+        by_without = {m["id"]: m for m in without["movies"]}
+        by_with = {m["id"]: m for m in with_extras["movies"]}
+        for movie_id in space_without["movieIds"]:
+            self.assertEqual(
+                by_without[movie_id]["ranks"]["space-opera"],
+                by_with[movie_id]["ranks"]["space-opera"],
+            )
+        tail = with_extras_space["movieIds"][50:]
+        expected_tail = sorted(
+            tail,
+            key=lambda mid: (
+                -by_with[mid]["weighted"],
+                -by_with[mid]["votes"],
+                mid,
+            ),
+        )
+        self.assertEqual(tail, expected_tail)
+
+    def test_film_in_two_lists_after_place_50_and_under_500_votes(self):
+        rules = {
+            "space-opera": DEFAULT_RULES["space-opera"],
+            "cyberpunk": DEFAULT_RULES["cyberpunk"],
+        }
+        movies = [
+            raw_movie(
+                999,
+                "Crossover",
+                rating=5.0,
+                votes=150,
+                keywords=["space opera", "cyberpunk"],
+            )
+        ]
+        movies += [
+            raw_movie(
+                i,
+                f"Cyber Top {i}",
+                rating=9.0,
+                votes=2000,
+                keywords=["cyberpunk"],
+            )
+            for i in range(1, 51)
+        ]
+        movies += [
+            raw_movie(1001, "Extra Y", rating=8.0, votes=600, keywords=["cyberpunk"]),
+            raw_movie(1002, "Extra Z", rating=7.0, votes=600, keywords=["cyberpunk"]),
+        ]
+        dataset, report, _, _ = self.run_build(
+            movies, rules=rules, extra=2, name="twolists"
+        )
+        subs = {entry["id"]: entry for entry in dataset["subgenres"]}
+        by_id = {m["id"]: m for m in dataset["movies"]}
+        self.assertEqual(subs["space-opera"]["movieIds"], [999])
+        self.assertEqual(subs["space-opera"]["minVotes"], 100)
+        self.assertEqual(subs["cyberpunk"]["minVotes"], 500)
+        self.assertEqual(subs["cyberpunk"]["movieIds"][:50], list(range(1, 51)))
+        expected_order = sorted(
+            [999, 1001, 1002],
+            key=lambda mid: (
+                -by_id[mid]["weighted"],
+                -by_id[mid]["votes"],
+                mid,
+            ),
+        )
+        self.assertEqual(
+            subs["cyberpunk"]["movieIds"], list(range(1, 51)) + expected_order
+        )
+        self.assertEqual(subs["cyberpunk"]["count"], 53)
+        self.assertEqual(by_id[999]["subgenres"], ["space-opera", "cyberpunk"])
+        self.assertEqual(
+            by_id[999]["ranks"],
+            {
+                "space-opera": 1,
+                "cyberpunk": 50 + expected_order.index(999) + 1,
+            },
+        )
+        after = report["subgenres"]["cyberpunk"]["after50"]
+        self.assertEqual([item["id"] for item in after], expected_order)
+        self.assertEqual([item["rank"] for item in after], [51, 52, 53])
+        for item in after:
+            self.assertEqual(item["matchedKeywords"], ["cyberpunk"])
+        errors, _ = validate_data.validate_data(dataset, now=self.now)
+        self.assertEqual(errors, [])
+
+    def test_override_remove_keeps_extra_out_of_list(self):
+        movies = [
+            raw_movie(
+                i,
+                f"Top {i}",
+                rating=9.0,
+                votes=5000,
+                keywords=["space opera"],
+            )
+            for i in range(1, 51)
+        ]
+        movies += [
+            raw_movie(
+                200, "Extra Removed", rating=8.5, votes=500, keywords=["space opera"]
+            ),
+            raw_movie(
+                201, "Extra Kept", rating=8.4, votes=500, keywords=["space opera"]
+            ),
+        ]
+        overrides = {"200": {"remove": ["space-opera"], "reason": "not one"}}
+        dataset, report, _, _ = self.run_build(
+            movies, overrides=overrides, extra=2, name="extraremove"
+        )
+        space = next(
+            entry for entry in dataset["subgenres"] if entry["id"] == "space-opera"
+        )
+        self.assertEqual(space["movieIds"], list(range(1, 51)) + [201])
+        self.assertEqual(space["count"], 51)
+        by_id = {m["id"]: m for m in dataset["movies"]}
+        self.assertIn(200, by_id)
+        self.assertEqual(by_id[200]["subgenres"], [])
+        self.assertEqual(by_id[200]["ranks"], {})
+        self.assertEqual(by_id[201]["ranks"], {"space-opera": 51})
+        after = report["subgenres"]["space-opera"]["after50"]
+        self.assertEqual([item["id"] for item in after], [201])
+        self.assertEqual(after[0]["matchedKeywords"], ["space opera"])
+        errors, _ = validate_data.validate_data(dataset, now=self.now)
+        self.assertEqual(errors, [])
+
+    def test_no_subgenre_movie_and_report(self):
+        movies = [
+            raw_movie(1, "Matched", keywords=["space opera"]),
+            raw_movie(2, "No Subgenre", keywords=["western"]),
+        ]
+        dataset, report, _, _ = self.run_build(movies, extra=1, name="nosub")
+        by_id = {m["id"]: m for m in dataset["movies"]}
+        self.assertEqual(by_id[2]["subgenres"], [])
+        self.assertEqual(by_id[2]["ranks"], {})
+        self.assertIsInstance(by_id[2]["ratingRank"], int)
+        self.assertIsInstance(by_id[2]["overallRank"], int)
+        self.assertEqual(report["added"]["count"], 1)
+        self.assertEqual([item["id"] for item in report["noSubgenre"]], [2])
+        self.assertEqual(report["noSubgenre"][0]["title"], "No Subgenre")
+        errors, _ = validate_data.validate_data(dataset, now=self.now)
+        self.assertEqual(errors, [])
+
+    def test_rating_rank_ties_use_unrounded_rating_votes_and_id(self):
+        movies = [
+            raw_movie(10, "Tie A", rating=7.0, votes=1000, keywords=["western"]),
+            raw_movie(11, "Tie B", rating=7.0, votes=1000, keywords=["western"]),
+            raw_movie(12, "Tie C", rating=7.0, votes=2000, keywords=["western"]),
+            raw_movie(13, "Raw High", rating=7.04, votes=1000, keywords=["western"]),
+            raw_movie(14, "Raw Low", rating=6.96, votes=1000, keywords=["western"]),
+        ]
+        dataset, _, _, _ = self.run_build(movies, extra=5, name="ratingties")
+        by_id = {m["id"]: m for m in dataset["movies"]}
+        self.assertEqual(
+            {mid: movie["ratingRank"] for mid, movie in by_id.items()},
+            {13: 1, 12: 2, 10: 3, 11: 4, 14: 5},
+        )
+        ordered = sorted(dataset["movies"], key=lambda m: m["ratingRank"])
+        shown = [movie["rating"] for movie in ordered]
+        self.assertEqual(shown, [7.0, 7.0, 7.0, 7.0, 7.0])
+        self.assertTrue(
+            all(shown[i] >= shown[i + 1] for i in range(len(shown) - 1))
+        )
+        errors, _ = validate_data.validate_data(dataset, now=self.now)
+        self.assertEqual(errors, [])
+
 
 # ---------------------------------------------------------------------------
 # validate_data tests
@@ -907,8 +1167,10 @@ class ValidatorTests(TempCase):
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = validate_data.main([str(out_path)])
         self.assertEqual(code, 0)
+        self.assertIn("Total: 3 film(s)", out.getvalue())
         self.assertIn("space-opera: 3 movie(s)", out.getvalue())
         self.assertIn("[UNDER 50]", out.getvalue())
+        self.assertIn("Films with no subgenre: 0", out.getvalue())
 
     def test_duplicate_title_year_is_warning_only(self):
         dataset, _ = self.make_valid_dataset()
@@ -1023,6 +1285,76 @@ class ValidatorTests(TempCase):
             dataset, allow_sample=True, now=self.now
         )
         self.assertEqual(errors_allowed, [])
+
+    def test_validator_catches_broken_rating_rank_and_duplicate_in_list(self):
+        base, _ = self.make_valid_dataset()
+        cases = []
+
+        dup_rank = copy.deepcopy(base)
+        dup_rank["movies"][1]["ratingRank"] = dup_rank["movies"][0]["ratingRank"]
+        cases.append(
+            ("ratingRank duplicate", dup_rank, "ratingRank contains duplicate")
+        )
+
+        gap_rank = copy.deepcopy(base)
+        gap_rank["movies"][0]["ratingRank"] = 99
+        cases.append(("ratingRank gap", gap_rank, "ratingRank must be 1.."))
+
+        missing_rank = copy.deepcopy(base)
+        del missing_rank["movies"][0]["ratingRank"]
+        cases.append(
+            ("missing ratingRank", missing_rank, "missing required field 'ratingRank'")
+        )
+
+        rising = copy.deepcopy(base)
+        ordered = sorted(rising["movies"], key=lambda movie: movie["ratingRank"])
+        ordered[0]["ratingRank"], ordered[-1]["ratingRank"] = (
+            ordered[-1]["ratingRank"],
+            ordered[0]["ratingRank"],
+        )
+        cases.append(
+            ("rating rises as ratingRank grows", rising, "ratingRank order does not match")
+        )
+
+        dup_list = copy.deepcopy(base)
+        subgenre = dup_list["subgenres"][0]
+        subgenre["movieIds"].append(subgenre["movieIds"][0])
+        subgenre["count"] += 1
+        cases.append(("duplicate in list", dup_list, "duplicate ids"))
+
+        bad_added = copy.deepcopy(base)
+        bad_added["added"]["count"] = 7
+        cases.append(("added.count mismatch", bad_added, "added.count"))
+
+        bad_added_min = copy.deepcopy(base)
+        bad_added_min["added"]["minVotes"] = 100
+        cases.append(("added.minVotes", bad_added_min, "added.minVotes"))
+
+        ranks_without_subgenres = copy.deepcopy(base)
+        ranks_without_subgenres["movies"][0]["ranks"] = {}
+        cases.append(
+            (
+                "emptied ranks with subgenres",
+                ranks_without_subgenres,
+                "both be empty",
+            )
+        )
+
+        subgenres_without_ranks = copy.deepcopy(base)
+        subgenres_without_ranks["movies"][0]["subgenres"] = []
+        cases.append(
+            (
+                "emptied subgenres with ranks",
+                subgenres_without_ranks,
+                "both be empty",
+            )
+        )
+
+        for label, corrupted, expected_fragment in cases:
+            with self.subTest(label=label):
+                errors, _ = validate_data.validate_data(corrupted, now=self.now)
+                self.assertTrue(errors, f"{label} produced no errors")
+                self.assertIn(expected_fragment, "\n".join(errors))
 
     def test_cli_exits_one_on_errors(self):
         dataset, out_path = self.make_valid_dataset()

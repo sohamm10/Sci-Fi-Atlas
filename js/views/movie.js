@@ -82,6 +82,7 @@ export function renderMovie(archive, movie) {
     votes: number(movie.votes),
     weighted: score(movie.weighted, 2),
     overallRank: movie.overallRank ? `#${movie.overallRank}` : "—",
+    ratingRank: movie.ratingRank ? `#${number(movie.ratingRank)} of ${number(archive.movies.length)}` : "—",
     overview: movie.overview || "",
     fallbackTitle: movie.title
   };
@@ -100,6 +101,8 @@ export function renderMovie(archive, movie) {
   setImage(backdrop, backdrop?.closest("[data-frame]"), archive, "backdrop", movie.backdrop, movie.title, { eager: true });
   setImage(poster, poster?.closest("[data-frame]"), archive, "poster", movie.poster, movie.title, { eager: true });
   renderChips(archive, movie);
+  const chips = list("chips", view);
+  if (chips) chips.hidden = !movie.subgenres.length;
   renderCast(movie);
   const tmdb = Number(movie.id) > 0 ? `${TMDB_BASE}${encodeURIComponent(movie.id)}` : "";
   const imdb = typeof movie.imdbId === "string" && /^tt\d{5,12}$/.test(movie.imdbId)

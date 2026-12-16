@@ -126,3 +126,39 @@ Images are altered only with CSS at display time.
 
 ## 8. Quality bar
 Works from 360 px to 1920 px with no sideways page scroll. Touch targets at least 44 px on phones. Visible focus everywhere. `prefers-reduced-motion` removes movement. Image boxes reserve their space. Below-the-fold images are lazy. No console errors.
+
+## 9. Update: 1,100 films and the Rankings view
+
+This section overrides earlier ones where they differ.
+
+### Data
+- The Atlas keeps every film in the ten top-50 lists and adds the next best films (725, for 1,100 in all): those with 500+ votes that are not already in, ordered by unrounded TMDB rating (then votes, then id).
+- Each movie gains `ratingRank`: its position from 1 to the total number of films, by unrounded TMDB rating, then votes, then id. No gaps, never null.
+- `overallRank` still orders every film by weighted score, 1 to the total.
+- Subgenre lists: the first 50 places are chosen exactly as before. Added films that match a subgenre's rules follow from place 51, ordered by weighted score. `count`, `movieIds`, `ranks` and `subgenres` include them. `minVotes` still describes the top 50.
+- An added film may match no subgenre: `subgenres: []` and `ranks: {}` are valid.
+- New top-level field: `added: { count: number, minVotes: 500 }`.
+
+### Route
+`#/rankings?by=weighted&page=2&q=text`. Defaults are left out: `by=rating`, page 1, no search. 100 films a page. An out-of-range or invalid value falls back to the default.
+`by=rating` uses `ratingRank`; `by=weighted` uses `overallRank`. Search filters the list but keeps each film's true rank.
+
+### Contract
+- Nav: `<a data-nav="rankings" href="#/rankings">Rankings</a>`, between Browse and Compare.
+- `<section data-view="rankings" hidden>` with an `<h1 tabindex="-1">` and:
+  - `data-slot="rankCount"` (for example "1,100 films") and `data-slot="rankNote"` (one sentence on how the order works).
+  - Two buttons `data-action="rank-by" data-value="rating|weighted" aria-pressed`.
+  - `<input type="search" id="rank-search" name="rankq">` with a label. It is outside `#filters`.
+  - `<ol data-list="podium">`: the top three, only on page 1 without a search. Filled from `tpl-podium`: an `<li data-movie>` with a backdrop frame, slots `rank title year director rating votes`, `data-href="movie"`.
+  - `<nav data-list="rankPages" aria-label="Ranking pages">`, used above the table, and a second one with `data-list="rankPagesEnd"` below it. Filled from `tpl-rank-page`: an `<a>` with slot `label` ("1–100"); JS sets `href` and `aria-current="page"`. Hidden while searching or when there is one page.
+  - `data-block="rankTable"`: a table in its own scrolling wrapper, columns Rank, Film, Year, Director, Runtime, TMDB rating, Votes, Mine, Actions; `<tbody data-list="rankRows">`.
+  - `tpl-rank-row`: `<tr data-movie>` with a small poster frame (`data-slot-img="poster"`, with `data-sizes`), `data-href="movie"` around slot `title`, slots `rank year director runtime rating votes mine`, a thin rating bar element `data-bar` that uses `--value` (rating / 10), and the two action buttons from `tpl-row`.
+  - `data-block="rankEmpty"`: shown when a search finds nothing.
+- The podium films also appear in the table, so the table is always complete.
+- Movie view: `data-slot="ratingRank"`, for example "#12 of 1,100", beside the overall rank, labelled "By TMDB rating".
+- Movie view: the chips area is hidden when a film has no subgenre.
+- `sample/movies.json` is an invented sample of this schema.
+
+### Search on phones and Favorites
+- Up to 640 px wide, the header has its own search form (`#header-search`), which opens Browse with the search term. Browse and Rankings show their own search field instead. On Browse the field sits above the filter panel and belongs to the form through `form="filters"`.
+- `#/favorites` shows every film marked with the bookmark button, best TMDB rating first. Favorites are the films with `watch: true` in `sfa.user`, so an older watchlist carries over. The header link shows the count, and `#toast` offers "View favorites" after adding and "Undo" after removing on that page.

@@ -2,7 +2,7 @@ import { DEFAULT_SORT, MAX_COMPARE, THEMES } from "./constants.js";
 import { announce, byId, many, one, setText } from "./dom.js";
 import { loadData, retryData } from "./data.js";
 import { focusMain, focusViewHeading, navigate, startRouter } from "./router.js";
-import { parseBrowse, serializeBrowse } from "./query.js";
+import { parseBrowse, routeForBrowse, serializeBrowse } from "./query.js";
 import { flush, getCompare, getMine, initializeStore, setCompare, setMine, subscribe, toggleCompare, toggleWatch } from "./store.js";
 import { initialTheme, applyTheme, bindThemeDialog, closeThemeDialog, openThemeDialog } from "./theme.js";
 import { renderHome } from "./views/home.js";
@@ -10,10 +10,13 @@ import { readBrowseControls, renderBrowse, resetBrowseLimit, showMore } from "./
 import { currentMovieForRoute, renderMovie, syncMovieUser } from "./views/movie.js";
 import { renderCompare } from "./views/compare.js";
 import { renderMakingOf } from "./views/making-of.js";
+import { parseRankings, rankingsRoute, renderRankings, scrollRankingsTable } from "./views/rankings.js";
 import { renderTray } from "./tray.js";
-import { movieForAction, compareButtonState } from "./cards.js";
+import { movieForAction, compareButtonState, syncRankingMine } from "./cards.js";
 import { shortDate } from "./format.js";
 import { setUpSettings } from "./settings.js";
+import { hideToast, showFavoriteToast } from "./toast.js";
+import { renderFavoriteCount, renderFavorites } from "./views/favorites.js";
 
 let archive = null;
 let currentRoute = null;
@@ -50,6 +53,8 @@ function titleFor(route) {
   const titles = {
     home: "Sci-Fi Atlas",
     browse: "Browse the Atlas — Sci-Fi Atlas",
+    rankings: "Rankings \u2014 Sci-Fi Atlas",
+    favorites: "Favorites — Sci-Fi Atlas",
     compare: "Compare Films — Sci-Fi Atlas",
     "making-of": "Making of Sci-Fi Atlas",
     "not-found": "Page not found — Sci-Fi Atlas"
@@ -89,6 +94,10 @@ function renderRoute(route, meta) {
     renderBrowse(archive, browseFilters, storeApi, { preserveActive: !meta.restore });
   } else if (route.name === "home") {
     renderHome(archive);
+  } else if (route.name === "rankings") {
+    const rankingState = renderRankings(archive, route, storeApi);
+    const canonical = rankingsRoute(rankingState || parseRankings(route.search));
+    if (window.location.hash !== canonical) navigate(canonical, { replace: true, focus: false });
   } else if (route.name === "movie") {
     currentMovie = currentMovieForRoute(archive, route.id);
     if (!currentMovie) {
@@ -123,10 +132,14 @@ function renderRoute(route, meta) {
     const input = one('#compare-add-input');
     if (input) input.value = "";
     renderCompare(archive, ids, storeApi, compareSearch, activeSuggestion);
+  } else if (route.name === "favorites") {
+    renderFavorites(archive, storeApi);
+    hideToast();
   } else if (route.name === "making-of") {
     renderMakingOf(archive);
   }
   renderTray(currentRoute.name, archive.movieById);
+  renderFavoriteCount(archive, storeApi);
   for (const item of many('[data-slot="fetchedAt"]')) setText(item, shortDate(archive.fetchedAt));
   renderingRoute = false;
   if (meta.focus && !meta.initial) focusViewHeading(currentRoute.name);
@@ -157,8 +170,15 @@ function handleStoreEvent(event) {
     renderTray(currentRoute?.name || "", archive.movieById);
     if (!renderingRoute && currentRoute?.name === "compare") syncCurrentCompare();
     for (const movie of archive.movies) syncMovieButtons(movie);
+    if (currentRoute?.name === "rankings") {
+      for (const movie of archive.movies) syncRankingMine(movie);
+    }
   }
   if (event.type === "user-change" || event.type === "user-sync" || event.type === "save") {
+    if (event.type !== "save") {
+      renderFavoriteCount(archive, storeApi);
+      if (currentRoute?.name === "favorites") renderFavorites(archive, storeApi);
+    }
     if (currentMovie) syncMovieUser(currentMovie, { protectActive: true });
     if (currentRoute?.name === "browse" && (browseFilters?.watch || event.type === "user-sync")) {
       renderBrowse(archive, browseFilters, storeApi, { resetLimit: false });
@@ -167,6 +187,9 @@ function handleStoreEvent(event) {
       renderCompare(archive, getCompare(), storeApi, compareSearch, activeSuggestion);
     }
     for (const movie of archive.movies) syncMovieButtons(movie);
+    if (currentRoute?.name === "rankings") {
+      for (const movie of archive.movies) syncRankingMine(movie);
+    }
     if (event.type === "save") {
       const status = one('#my-notes [data-slot="saveStatus"]');
       if (status) setText(status, event.failed ? "Saving failed. Your changes remain on this page." : "Saved locally.");
@@ -231,6 +254,22 @@ function addMovieToCompare(id) {
   input?.focus({ preventScroll: true });
 }
 
+function toggleFavorite(movie) {
+  const onFavorites = currentRoute?.name === "favorites";
+  const cards = () => many('[data-list="favorites"] [data-action="toggle-watch"]');
+  const position = onFavorites ? cards().findIndex((button) => movieForAction(button)?.id === movie.id) : -1;
+  const added = toggleWatch(movie.id);
+  announce(`${movie.title} ${added ? "added to" : "removed from"} favorites.`);
+  syncMovieButtons(movie);
+  showFavoriteToast(movie, added, onFavorites);
+  if (position >= 0 && !added) {
+    // The card has gone, so keep keyboard users in place.
+    const left = cards();
+    if (left.length) left[Math.min(position, left.length - 1)].focus({ preventScroll: true });
+    else focusViewHeading("favorites");
+  }
+}
+
 function handleAction(action) {
   const name = action.dataset.action;
   if (name === "open-themes") openThemeDialog();
@@ -241,9 +280,11 @@ function handleAction(action) {
   if (name === "toggle-watch") {
     const movie = movieForButton(action);
     if (!movie) return;
-    const watch = toggleWatch(movie.id);
-    announce(`${movie.title} ${watch ? "added to" : "removed from"} your watchlist.`);
-    syncMovieButtons(movie);
+    toggleFavorite(movie);
+  }
+  if (name === "undo-favorite") {
+    const movie = archive.movieById.get(byId("toast")?.dataset.movie || "");
+    if (movie && !storeApi.hasWatch(movie.id)) toggleFavorite(movie);
   }
   if (name === "clear-compare") {
     setCompare([]);
@@ -251,6 +292,10 @@ function handleAction(action) {
     if (currentRoute?.name === "compare") syncCurrentCompare();
   }
   if (name === "clear-filters") clearBrowse();
+  if (name === "rank-by" && currentRoute?.name === "rankings") {
+    const state = parseRankings(currentRoute.search);
+    navigate(rankingsRoute({ by: action.dataset.value === "weighted" ? "weighted" : "rating", page: 1, q: state.q }), { focus: false });
+  }
   if (name === "toggle-dir") {
     const next = { ...browseFilters, dir: browseFilters.dir === "asc" ? "desc" : "asc" };
     browseFilters = next;
@@ -280,7 +325,12 @@ function updateBrowseFromForm(replace) {
 
 function handleInput(event) {
   const target = event.target;
-  if (target.closest?.("#filters")) {
+  if (target.matches?.("#rank-search") && currentRoute?.name === "rankings") {
+    const state = parseRankings(currentRoute.search);
+    navigate(rankingsRoute({ ...state, page: 1, q: target.value }), { replace: true, focus: false });
+    return;
+  }
+  if (target.form?.id === "filters") {
     if (target.name === "q" || target.name === "min") updateBrowseFromForm(true);
     if (target.name === "min") {
       const output = one('[data-slot="minOut"]');
@@ -306,7 +356,7 @@ function handleInput(event) {
 
 function handleChange(event) {
   const target = event.target;
-  if (target.closest?.("#filters")) {
+  if (target.form?.id === "filters") {
     if (target.name === "q" || target.name === "min") return;
     if (target.name === "sort") {
       const filters = readBrowseControls(browseFilters);
@@ -328,6 +378,18 @@ function handleSubmit(event) {
   if (event.target.id === "filters") {
     event.preventDefault();
     updateBrowseFromForm(false);
+    // Close the on-screen keyboard so the results are visible.
+    if (document.activeElement?.id === "filter-q" && window.matchMedia("(pointer: coarse)").matches) document.activeElement.blur();
+  } else if (event.target.id === "header-search") {
+    event.preventDefault();
+    const input = byId("header-q");
+    const query = input?.value.trim() || "";
+    if (!archive) return;
+    if (input) {
+      input.value = "";
+      input.blur();
+    }
+    navigate(routeForBrowse({ subs: [], decade: "", min: 0, rmin: "", rmax: "", q: query, watch: false, sort: DEFAULT_SORT, dir: "desc", view: "grid" }));
   } else if (event.target.id === "my-notes") {
     event.preventDefault();
   }
@@ -379,7 +441,12 @@ function handleClick(event) {
   const routeLink = target.closest?.('a[href^="#/"]');
   if (routeLink && !event.defaultPrevented) {
     event.preventDefault();
-    navigate(routeLink.getAttribute("href"));
+    const previous = currentRoute?.name;
+    const nextHash = routeLink.getAttribute("href");
+    const nextIsRankings = nextHash.startsWith("#/rankings");
+    const pageChange = previous === "rankings" && Boolean(routeLink.closest('[data-list="rankPages"], [data-list="rankPagesEnd"]'));
+    navigate(nextHash, { focus: !(previous === "rankings" && nextIsRankings) });
+    if (pageChange) window.requestAnimationFrame(scrollRankingsTable);
     return;
   }
   const option = target.closest?.('#compare-suggestions-list [role="option"]');

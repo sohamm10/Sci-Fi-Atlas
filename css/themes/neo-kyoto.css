@@ -127,12 +127,24 @@
   );
 }
 
+[data-theme="neo-kyoto"] .rank-poster {
+  clip-path: polygon(
+    var(--chamfer-sm) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer-sm)),
+    calc(100% - var(--chamfer-sm)) 100%,
+    0 100%,
+    0 var(--chamfer-sm)
+  );
+}
+
 /* Focus-safe cut corners on interactive buttons & tiles via pseudo-elements
    so :focus-visible outline on the control itself is never clipped */
 [data-theme="neo-kyoto"] .btn,
 [data-theme="neo-kyoto"] .btn-themes,
 [data-theme="neo-kyoto"] .btn-seg,
-[data-theme="neo-kyoto"] .sub-chip {
+[data-theme="neo-kyoto"] .sub-chip,
+[data-theme="neo-kyoto"] .rank-page-link {
   isolation: isolate;
   border-color: transparent;
   background: transparent;
@@ -141,7 +153,8 @@
 [data-theme="neo-kyoto"] .btn::before,
 [data-theme="neo-kyoto"] .btn-themes::before,
 [data-theme="neo-kyoto"] .btn-seg::before,
-[data-theme="neo-kyoto"] .sub-chip::before {
+[data-theme="neo-kyoto"] .sub-chip::before,
+[data-theme="neo-kyoto"] .rank-page-link::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -161,7 +174,8 @@
 [data-theme="neo-kyoto"] .btn::after,
 [data-theme="neo-kyoto"] .btn-themes::after,
 [data-theme="neo-kyoto"] .btn-seg::after,
-[data-theme="neo-kyoto"] .sub-chip::after {
+[data-theme="neo-kyoto"] .sub-chip::after,
+[data-theme="neo-kyoto"] .rank-page-link::after {
   content: "";
   position: absolute;
   inset: 1px;
@@ -178,18 +192,29 @@
   transition: background-color var(--dur-fast) var(--ease);
 }
 
+[data-theme="neo-kyoto"] .rank-page-link::after {
+  background: var(--bg);
+}
+
 [data-theme="neo-kyoto"] .btn-primary::before,
 [data-theme="neo-kyoto"] .btn-primary::after,
 [data-theme="neo-kyoto"] .btn[aria-pressed="true"]::before,
 [data-theme="neo-kyoto"] .btn[aria-pressed="true"]::after,
 [data-theme="neo-kyoto"] .btn-seg[aria-pressed="true"]::before,
-[data-theme="neo-kyoto"] .btn-seg[aria-pressed="true"]::after {
+[data-theme="neo-kyoto"] .btn-seg[aria-pressed="true"]::after,
+[data-theme="neo-kyoto"] .rank-page-link[aria-current="page"]::before,
+[data-theme="neo-kyoto"] .rank-page-link[aria-current="page"]::after {
   background: var(--accent);
+}
+
+[data-theme="neo-kyoto"] .rank-page-link[aria-current="page"] {
+  color: var(--accent-ink);
 }
 
 [data-theme="neo-kyoto"] .btn:hover::before,
 [data-theme="neo-kyoto"] .btn-themes:hover::before,
-[data-theme="neo-kyoto"] .btn-seg:hover::before {
+[data-theme="neo-kyoto"] .btn-seg:hover::before,
+[data-theme="neo-kyoto"] .rank-page-link:hover::before {
   background: var(--accent);
 }
 
@@ -207,14 +232,17 @@
   background: var(--accent-sub, var(--accent));
 }
 
-[data-theme="neo-kyoto"] .subgenre-tile {
+[data-theme="neo-kyoto"] .subgenre-tile,
+[data-theme="neo-kyoto"] .podium-card {
   isolation: isolate;
   border: 0;
   background: transparent;
 }
 
 [data-theme="neo-kyoto"] .subgenre-tile .tile-frame,
-[data-theme="neo-kyoto"] .subgenre-tile .tile-scrim {
+[data-theme="neo-kyoto"] .subgenre-tile .tile-scrim,
+[data-theme="neo-kyoto"] .podium-card .podium-backdrop,
+[data-theme="neo-kyoto"] .podium-card .podium-scrim {
   clip-path: polygon(
     var(--chamfer) 0,
     100% 0,
@@ -232,6 +260,19 @@
   z-index: 3;
   pointer-events: none;
   border-top: 3px solid var(--accent-sub, var(--accent));
+}
+
+[data-theme="neo-kyoto"] .podium-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-top: 3px solid var(--accent);
+}
+
+[data-theme="neo-kyoto"] .podium-card:first-child::before {
+  border-top-width: 4px;
 }
 
 [data-theme="neo-kyoto"] .movie-card {

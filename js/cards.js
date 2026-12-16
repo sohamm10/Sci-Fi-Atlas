@@ -34,7 +34,7 @@ function syncButtons(root, movie) {
   }
   for (const button of many('[data-action="toggle-watch"]', root)) {
     button.setAttribute("aria-pressed", String(watch));
-    button.setAttribute("aria-label", `${watch ? "Remove" : "Add"} ${movie.title} ${watch ? "from" : "to"} watchlist`);
+    button.setAttribute("aria-label", `${watch ? "Remove" : "Add"} ${movie.title} ${watch ? "from" : "to"} favorites`);
   }
   registerActions(root, movie);
 }
@@ -64,6 +64,39 @@ export function renderCard(movie, archive, options = {}) {
   setImage(image, image?.closest("[data-frame]"), archive, "poster", movie.poster, movie.title);
   syncButtons(element, movie);
   return element;
+}
+
+export function renderRankingRow(movie, archive, rank) {
+  const element = template("tpl-rank-row");
+  if (!element) return null;
+  element.dataset.movie = movie.id;
+  const mine = getMine(movie.id).rating;
+  fillSlots(element, {
+    rank: `#${number(rank)}`,
+    title: movie.title,
+    year: year(movie),
+    director: director(movie),
+    runtime: runtime(movie.runtime),
+    rating: score(movie.rating),
+    votes: number(movie.votes),
+    mine: mine == null ? "\u2014" : score(mine, 1)
+  });
+  const mineSlot = element.querySelector('[data-slot="mine"]');
+  if (mineSlot) mineSlot.hidden = false;
+  fillMovieLink(element, movie);
+  const image = element.querySelector('[data-slot-img="poster"]');
+  setImage(image, image?.closest("[data-frame]"), archive, "poster", movie.poster, movie.title);
+  const bar = element.querySelector("[data-bar]");
+  if (bar) bar.style.setProperty("--value", String(Math.max(0, Math.min(10, Number(movie.rating) || 0)) / 10));
+  syncButtons(element, movie);
+  return element;
+}
+
+export function syncRankingMine(movie, root = document) {
+  const row = root.querySelector(`[data-view="rankings"] [data-movie="${CSS.escape(movie.id)}"]`);
+  if (!row) return;
+  const rating = getMine(movie.id).rating;
+  setText(row.querySelector('[data-slot="mine"]'), rating == null ? "\u2014" : score(rating, 1));
 }
 
 export function renderTile(subgenre, movie, archive) {

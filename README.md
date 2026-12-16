@@ -1,10 +1,12 @@
 # Sci-Fi Atlas
 
-Explore, sort and compare 375 science fiction films in ten subgenres.
+Explore, rank and compare 1,100 science fiction films in ten subgenres.
 
 **Live site: https://sohamm10.github.io/Sci-Fi-Atlas/**
 
 ![Home page in the Event Horizon theme](docs/screenshots/home.jpg)
+
+![Rankings page in the Event Horizon theme](docs/screenshots/rankings.jpg)
 
 | Browse, Neo-Kyoto | Film page, Arrakis |
 |---|---|
@@ -14,10 +16,12 @@ Explore, sort and compare 375 science fiction films in ten subgenres.
 
 ## What it does
 
-- Lists the top 50 films in each of ten subgenres, ranked by TMDB rating and number of votes.
+- Ranks every film from 1 to 1,100 on its own Rankings page, by TMDB rating or by a score that also counts votes.
+- Sorts films into ten subgenres. About a quarter fit none of them, such as most superhero films.
 - Searches titles, directors and cast as you type, with filters you can share as a link.
 - Compares two to four films side by side.
-- Saves your own ratings, notes and watchlist in your browser. Nothing is sent anywhere.
+- Keeps your favorites together on one page: tap the bookmark on any film to add it.
+- Saves your favorites, ratings and notes in your browser. Nothing is sent anywhere.
 - Has five themes. Add `?theme=event-horizon`, `neo-kyoto`, `orbital-white`, `arrakis` or `phosphor` to the address to open one directly.
 - Lets you change the fonts in **Settings**: 20 typefaces used in, or modelled on, commercial printing, for headings, text or both.
 
@@ -55,7 +59,7 @@ To run the tests: `python -m unittest discover -s tests`
 
 Score = (votes × rating + 1,000 × average rating) ÷ (votes + 1,000). Films with few votes are pulled towards the average.
 
-A film needs at least 500 TMDB votes. Cyberpunk and Kaiju & Monsters go down to 100 votes to reach 50 films.
+The Atlas starts with the top 50 films in each subgenre by this score, then adds the 725 next best by TMDB rating. A film needs at least 500 TMDB votes, except that the top 50 in Cyberpunk and in Kaiju & Monsters go down to 100. To change the number added, use `python scripts/build_movies.py --extra 500`.
 
 Subgenres come from the keyword rules in `scripts/subgenre_rules.json`, with corrections and reasons in `scripts/subgenre_overrides.json`.
 

@@ -1,116 +1,116 @@
 {
  "generatedAt": "2026-12-16",
- "elapsed": "2 h 1 min (estimated)",
+ "elapsed": "2 h 32 min (estimated)",
  "waiting": "5 min (estimated)",
  "intro": "Claude planned and checked the work, and four other AI agents did most of the building. This is what each one did, how long it took and what it would cost.",
  "agents": [
   {
    "name": "Claude",
    "model": "Claude Opus 5.5",
-   "built": "Plan, spec, 10 introductions, 71 takes, font settings, corrections, testing, publishing",
-   "tasks": "7 / 0 / 0",
+   "built": "Plan, spec, 10 introductions, 94 takes, font settings, Favorites, phone search, corrections, testing, publishing",
+   "tasks": "10 / 0 / 0",
    "time": {
-    "value": "54 min",
+    "value": "1 h 25 min",
     "basis": "estimated"
    },
    "tokensIn": {
-    "value": "17,248,997",
+    "value": "31,798,370",
     "basis": "measured"
    },
    "tokensOut": {
-    "value": "135,209",
+    "value": "202,168",
     "basis": "measured"
    },
    "cost": {
-    "value": "$8.81",
+    "value": "$13.91",
     "basis": "estimated"
    },
    "extraCost": {
     "value": "$0.00",
     "basis": "estimated"
    },
-   "contribution": 45
+   "contribution": 41
   },
   {
    "name": "Antigravity",
    "model": "Gemini 4 Hydrogen (High)",
-   "built": "Page structure, layout and the five themes",
-   "tasks": "1 / 0 / 0",
+   "built": "Page structure, layout, the five themes and the Rankings design",
+   "tasks": "2 / 0 / 0",
    "time": {
-    "value": "7 min",
+    "value": "11 min",
     "basis": "measured"
    },
    "tokensIn": {
-    "value": "2,056,855",
+    "value": "3,557,694",
     "basis": "measured"
    },
    "tokensOut": {
-    "value": "90,376",
+    "value": "139,538",
     "basis": "measured"
    },
    "cost": {
-    "value": "$1.29",
+    "value": "$2.01",
     "basis": "estimated"
    },
    "extraCost": {
     "value": "$0.00",
     "basis": "estimated"
-   },
-   "contribution": 19
-  },
-  {
-   "name": "Codex",
-   "model": "gpt-6-luna",
-   "built": "All JavaScript features and a site review",
-   "tasks": "2 / 1 / 1",
-   "time": {
-    "value": "38 min",
-    "basis": "measured"
-   },
-   "tokensIn": {
-    "value": "7,606,838",
-    "basis": "measured"
-   },
-   "tokensOut": {
-    "value": "116,660",
-    "basis": "measured"
-   },
-   "cost": {
-    "value": "$0.16",
-    "basis": "estimated"
-   },
-   "extraCost": {
-    "value": "$0.00",
-    "basis": "measured"
    },
    "contribution": 20
   },
   {
-   "name": "DeepSeek",
-   "model": "deepseek-flash",
-   "built": "Scripts that fetch, rank and check the TMDB data, with 27 tests",
-   "tasks": "1 / 0 / 0",
+   "name": "Codex",
+   "model": "gpt-6-luna",
+   "built": "The main JavaScript features, Rankings and a site review",
+   "tasks": "3 / 1 / 1",
    "time": {
-    "value": "9 min",
+    "value": "44 min",
     "basis": "measured"
    },
    "tokensIn": {
-    "value": "3,863,167",
+    "value": "8,652,814",
     "basis": "measured"
    },
    "tokensOut": {
-    "value": "135,145",
+    "value": "135,484",
     "basis": "measured"
    },
    "cost": {
-    "value": "$0.10",
+    "value": "$0.18",
     "basis": "estimated"
    },
    "extraCost": {
-    "value": "$0.10",
+    "value": "$0.00",
+    "basis": "measured"
+   },
+   "contribution": 21
+  },
+  {
+   "name": "DeepSeek",
+   "model": "deepseek-flash",
+   "built": "Scripts that fetch, rank and check the TMDB data, with 34 tests",
+   "tasks": "2 / 0 / 0",
+   "time": {
+    "value": "12 min",
+    "basis": "measured"
+   },
+   "tokensIn": {
+    "value": "5,613,723",
+    "basis": "measured"
+   },
+   "tokensOut": {
+    "value": "179,412",
+    "basis": "measured"
+   },
+   "cost": {
+    "value": "$0.14",
     "basis": "estimated"
    },
-   "contribution": 13
+   "extraCost": {
+    "value": "$0.14",
+    "basis": "estimated"
+   },
+   "contribution": 16
   },
   {
    "name": "Ollama",
@@ -137,46 +137,46 @@
     "value": "$0.00",
     "basis": "measured"
    },
-   "contribution": 3
+   "contribution": 2
   }
  ],
  "total": {
   "name": "Total",
   "model": "",
   "built": "",
-  "tasks": "12 / 1 / 1",
+  "tasks": "18 / 1 / 1",
   "time": {
-   "value": "2 h 27 min",
+   "value": "3 h 12 min",
    "basis": "estimated"
   },
   "tokensIn": {
-   "value": "30,778,160",
+   "value": "49,624,904",
    "basis": "measured"
   },
   "tokensOut": {
-   "value": "480,412",
+   "value": "659,624",
    "basis": "measured"
   },
   "cost": {
-   "value": "$10.36",
+   "value": "$16.24",
    "basis": "estimated"
   },
   "extraCost": {
-   "value": "$0.10",
+   "value": "$0.14",
    "basis": "estimated"
   },
   "contribution": 100
  },
  "notes": [
   "Tasks are shown as done / failed / retried. Codex's first JavaScript attempt was rejected and redone.",
-  "Share of the project: each task had a weight, all adding up to 100. The weight was split between the agents whose work survived in the finished site. The split is a judgement by Claude, which is also one of the agents.",
-  "Claude's share is higher than first planned (45% instead of 32%), because fixes to other agents' work count towards Claude.",
-  "The Settings panel with 20 print fonts was requested after the weights were set, so it isn't part of the percentages. Claude built it. Its time, tokens and lines are included.",
-  "Input tokens include text re-read from cache: Claude 16,775,065, Antigravity 1,733,235, Codex 7,357,258, DeepSeek 3,816,320. Cached text costs much less.",
+  "Share of the project: each task had a weight, set before the work began: 100 for the first build and 30 for the update to 1,100 films. The total is scaled to 100%. Each weight was split between the agents whose work survived in the finished site. The split is a judgement by Claude, which is also one of the agents.",
+  "Claude's share is higher than first planned, because fixes to other agents' work count towards Claude.",
+  "The font settings, phone search and Favorites were requested after the weights were set, so they aren't part of the percentages. Claude built them. Their time, tokens and lines are included.",
+  "Input tokens include text re-read from cache: Claude 30,985,901, Antigravity 3,066,817, Codex 8,346,261, DeepSeek 5,486,080. Cached text costs much less.",
   "Costs are measured tokens multiplied by official API prices on 16 December 2026. They are estimates of what the work would cost through the API.",
   "Extra is what was probably paid on top of subscriptions. Claude and Antigravity are assumed to be covered by a plan; Codex ran on a ChatGPT sign-in; DeepSeek is assumed to be billed by use; Ollama ran on this PC.",
-  "The four workers were meant to run at the same time, but DeepSeek, Antigravity and Codex ended up running one after another. Ollama's draft and the data download ran alongside them.",
+  "In the first build, DeepSeek, Antigravity and Codex ended up running one after another. In the update all three ran at the same time and finished in about six and a half minutes.",
   "Claude's time covers its logged work phases. Ollama's connection test is not counted.",
-  "TMDB's terms restrict using its content with AI, so no film data was sent to the four workers. Ollama wrote its rules from general knowledge, and a plain script applied them."
+  "TMDB's terms restrict using its content with AI, so the four workers were told not to open the film data. Claude did read titles and tags to check the lists. Ollama wrote its rules from general knowledge, and a plain script applied them."
  ]
 }

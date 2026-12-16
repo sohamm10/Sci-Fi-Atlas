@@ -37,23 +37,41 @@
 
       <nav class="site-nav" aria-label="Primary">
         <a href="#/browse" data-nav="browse">Browse</a>
+        <a href="#/rankings" data-nav="rankings">Rankings</a>
         <a href="#/compare" data-nav="compare">Compare</a>
         <a href="#/making-of" data-nav="making-of">Making-of</a>
       </nav>
 
-      <button type="button" class="btn-themes" data-action="open-themes">
+      <form class="header-search" id="header-search" role="search">
+        <label class="visually-hidden" for="header-q">Search title, director or cast</label>
+        <input id="header-q" type="search" name="headerq" placeholder="Search films, directors, cast" autocomplete="off" enterkeyhint="search">
+        <button type="submit" class="btn-icon" aria-label="Search">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M8.5 3a5.5 5.5 0 1 1 0 11a5.5 5.5 0 0 1 0-11zM12.6 12.6L17 17" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+        </button>
+      </form>
+
+      <a class="btn-themes btn-favorites" href="#/favorites" data-nav="favorites" aria-label="Favorites">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <path d="M5 3.5h10v13l-5-3.5-5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="btn-label">Favorites</span>
+        <span class="fav-count" data-slot="favoriteCount" hidden></span>
+      </a>
+      <button type="button" class="btn-themes" data-action="open-themes" aria-label="Themes">
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
           <circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <path d="M10 2.8A7.2 7.2 0 0 1 10 17.2Z" fill="currentColor"/>
         </svg>
-        <span>Themes</span>
+        <span class="btn-label">Themes</span>
       </button>
       <button type="button" class="btn-themes btn-settings" data-action="open-settings" aria-label="Settings">
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
           <path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <g fill="currentColor"><circle cx="13" cy="5.5" r="2.3"/><circle cx="7" cy="10" r="2.3"/><circle cx="12" cy="14.5" r="2.3"/></g>
         </svg>
-        <span>Settings</span>
+        <span class="btn-label">Settings</span>
       </button>
     </div>
   </header>
@@ -120,7 +138,7 @@
       <div class="edition-strip">
         <div class="edition-lead">
           <span class="eyebrow">Ten subgenres, ranked</span>
-          <p class="edition-dek">The fifty best films in each corner of science fiction, ranked by TMDB rating and how many people voted.</p>
+          <p class="edition-dek">1,100 science fiction films, ranked by TMDB rating and how many people voted.</p>
         </div>
         <dl class="edition-stats">
           <div>
@@ -151,7 +169,7 @@
             <p class="eyebrow">Overall</p>
             <h2 id="heading-top10">Top Ten Films</h2>
           </div>
-          <a class="section-link" href="#/browse?sort=weighted&amp;dir=desc">See full ranking</a>
+          <a class="section-link" href="#/rankings?by=weighted">See full ranking</a>
         </header>
         <ol class="top10-list" data-list="top10"></ol>
       </section>
@@ -168,6 +186,11 @@
 
       <div class="browse-layout">
         <aside class="browse-rail" aria-label="Catalogue filters">
+          <div class="browse-search">
+            <label class="field-label" for="filter-q">Search title, director or cast</label>
+            <input id="filter-q" type="search" name="q" form="filters" placeholder="e.g. Solaris, Tarkovsky" autocomplete="off" enterkeyhint="search">
+          </div>
+
           <details id="filter-panel" open>
             <summary class="filter-summary">
               <span>Filters &amp; Sort</span>
@@ -177,11 +200,6 @@
             </summary>
 
             <form id="filters" class="filters-form">
-              <div class="filter-group">
-                <label class="field-label" for="filter-q">Search title, director or cast</label>
-                <input id="filter-q" type="search" name="q" placeholder="e.g. Solaris, Tarkovsky" autocomplete="off">
-              </div>
-
               <fieldset class="filter-group sub-fieldset">
                 <legend class="field-label">Subgenres</legend>
                 <div class="sub-options" data-list="subOptions"></div>
@@ -225,7 +243,7 @@
               <div class="filter-group">
                 <label class="check-option">
                   <input type="checkbox" name="watch">
-                  <span>Watchlist only</span>
+                  <span>Favorites only</span>
                 </label>
               </div>
 
@@ -308,6 +326,66 @@
       </div>
     </section>
 
+    <!-- RANKINGS VIEW -->
+    <section class="view view-rankings" data-view="rankings" hidden>
+      <header class="view-header rankings-header">
+        <div class="rankings-heading">
+          <p class="eyebrow">All films</p>
+          <h1 tabindex="-1">Rankings</h1>
+          <p class="rankings-intro">Every film in the Atlas, from first to last.</p>
+        </div>
+        <div class="rankings-summary">
+          <p class="rankings-count" data-slot="rankCount"></p>
+          <p class="rankings-note" data-slot="rankNote"></p>
+        </div>
+      </header>
+
+      <div class="rankings-shell">
+        <div class="rankings-bar">
+          <div class="rank-by-switch" role="group" aria-label="Order by">
+            <button type="button" class="btn-seg" data-action="rank-by" data-value="rating" aria-pressed="true">TMDB rating</button>
+            <button type="button" class="btn-seg" data-action="rank-by" data-value="weighted" aria-pressed="false">Weighted score</button>
+          </div>
+
+          <div class="rank-search-wrap">
+            <label class="field-label rank-search-label" for="rank-search">Search</label>
+            <input id="rank-search" type="search" name="rankq" placeholder="Title, director or cast&hellip;" autocomplete="off">
+          </div>
+
+          <nav class="rank-pages" data-list="rankPages" aria-label="Ranking pages"></nav>
+        </div>
+
+        <ol class="rankings-podium" data-list="podium"></ol>
+
+        <div class="table-wrap rank-table-wrap" data-block="rankTable">
+          <table class="data-table rankings-table">
+            <thead>
+              <tr>
+                <th scope="col" class="num">Rank</th>
+                <th scope="col">Film</th>
+                <th scope="col" class="num">Year</th>
+                <th scope="col">Director</th>
+                <th scope="col" class="num">Runtime</th>
+                <th scope="col" class="num">TMDB rating</th>
+                <th scope="col" class="num">Votes</th>
+                <th scope="col" class="num">Mine</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody data-list="rankRows"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" data-block="rankEmpty" hidden>
+          <p class="eyebrow">No matches</p>
+          <p class="state-title">No films match that search.</p>
+          <p class="state-copy">Try another title or director, or clear the search box.</p>
+        </div>
+
+        <nav class="rank-pages rank-pages-end" data-list="rankPagesEnd" aria-label="Ranking pages"></nav>
+      </div>
+    </section>
+
     <!-- MOVIE DOSSIER VIEW -->
     <section class="view view-movie" data-view="movie" hidden>
       <div class="movie-hero">
@@ -336,7 +414,7 @@
               <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
                 <path d="M5 3.5h10v13l-5-3.5-5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
               </svg>
-              <span>Watchlist</span>
+              <span>Favorite</span>
             </button>
           </div>
 
@@ -348,7 +426,10 @@
 
         <div class="movie-main-col">
           <header class="movie-header">
-            <p class="eyebrow">Overall rank <span data-slot="overallRank"></span></p>
+            <div class="movie-ranks">
+              <p class="eyebrow">Overall rank <span data-slot="overallRank"></span></p>
+              <p class="eyebrow">By TMDB rating <span data-slot="ratingRank"></span></p>
+            </div>
             <h1 class="movie-title" tabindex="-1" data-slot="title"></h1>
             <p class="movie-original" data-slot="originalTitle"></p>
             <p class="movie-tagline" data-slot="tagline"></p>
@@ -517,7 +598,7 @@
               The site is plain HTML, CSS and JavaScript, with no framework and no build step. It reads one saved file of TMDB data and never calls the TMDB API itself; only the pictures load from TMDB.
             </p>
             <p>
-              Films are ranked by a weighted score: (votes &times; rating + 1,000 &times; average) &divide; (votes + 1,000). A film with few votes is pulled towards the average, so a handful of fans can't push it to the top. Most lists need at least 500 votes; Cyberpunk and Kaiju &amp; Monsters go down to 100 to reach fifty films.
+              Films are ranked by a weighted score: (votes &times; rating + 1,000 &times; average) &divide; (votes + 1,000). A film with few votes is pulled towards the average, so a handful of fans can't push it to the top. The Rankings page can also use the plain TMDB rating. The Atlas starts with the top fifty films in each subgenre, then adds the next best by rating. Films need at least 500 votes; the top fifty in Cyberpunk and in Kaiju &amp; Monsters go down to 100.
             </p>
             <p>
               Keyword rules sort films into subgenres: a local AI model drafted them, and Claude corrected them and checked every placement. The short opinions and introductions are written by AI and labelled.
@@ -563,6 +644,26 @@
     </section>
 
     <!-- NOT-FOUND VIEW -->
+    <section class="view view-favorites" data-view="favorites" hidden>
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Saved in this browser</p>
+          <h1 tabindex="-1">Favorites</h1>
+        </div>
+        <p class="result-count" data-slot="favoriteTotal"></p>
+      </header>
+
+      <div class="favorites-shell">
+        <div class="movie-grid" data-list="favorites"></div>
+        <div class="empty-state" data-block="favoritesEmpty" hidden>
+          <p class="eyebrow">Nothing here yet</p>
+          <p class="state-title">You have no favorites.</p>
+          <p class="state-copy">Tap the bookmark on any film to save it here.</p>
+          <a class="btn btn-primary" href="#/browse">Browse films</a>
+        </div>
+      </div>
+    </section>
+
     <section class="view view-not-found" data-view="not-found" hidden>
       <div class="state-panel not-found-panel">
         <p class="eyebrow">404</p>
@@ -575,6 +676,12 @@
       </div>
     </section>
   </main>
+
+  <div id="toast" class="toast" hidden>
+    <span data-slot="toastText"></span>
+    <a href="#/favorites" data-toast-link>View favorites</a>
+    <button type="button" data-action="undo-favorite">Undo</button>
+  </div>
 
   <aside id="compare-tray" class="compare-tray" aria-label="Compare selection" hidden>
     <div class="tray-inner">
@@ -781,7 +888,7 @@
               <path d="M4 5h5v10H4zM11 5h5v10h-5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
             </svg>
           </button>
-          <button type="button" class="btn-icon" data-action="toggle-watch" aria-pressed="false" aria-label="Watchlist">
+          <button type="button" class="btn-icon" data-action="toggle-watch" aria-pressed="false" aria-label="Favorite">
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
               <path d="M5 3.5h10v13l-5-3.5-5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
             </svg>
@@ -810,7 +917,7 @@
               <path d="M4 5h5v10H4zM11 5h5v10h-5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
             </svg>
           </button>
-          <button type="button" class="btn-icon" data-action="toggle-watch" aria-pressed="false" aria-label="Watchlist">
+          <button type="button" class="btn-icon" data-action="toggle-watch" aria-pressed="false" aria-label="Favorite">
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
               <path d="M5 3.5h10v13l-5-3.5-5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
             </svg>
@@ -923,6 +1030,78 @@
       <td class="num" data-slot="cost"></td>
       <td class="num" data-slot="extraCost"></td>
       <td class="num" data-slot="contribution"></td>
+    </tr>
+  </template>
+
+  <template id="tpl-podium">
+    <li class="podium-card" data-movie>
+      <div class="podium-backdrop" data-frame>
+        <img data-slot-img="backdrop" data-sizes="(max-width: 40rem) 94vw, 88vw" alt="" loading="lazy" decoding="async">
+        <span class="frame-fallback" data-slot="fallbackTitle"></span>
+      </div>
+      <div class="podium-scrim" aria-hidden="true"></div>
+      <div class="podium-content">
+        <span class="podium-rank" data-slot="rank"></span>
+        <h2 class="podium-title">
+          <a class="podium-link" data-href="movie"><span data-slot="title"></span></a>
+        </h2>
+        <p class="podium-meta">
+          <span data-slot="director"></span>
+          <span aria-hidden="true">&middot;</span>
+          <span data-slot="year"></span>
+        </p>
+        <div class="podium-score">
+          <span class="meta-label">TMDB rating</span>
+          <strong class="podium-rating" data-slot="rating"></strong>
+          <span class="podium-votes" data-slot="votes"></span>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <template id="tpl-rank-page">
+    <a class="rank-page-link"><span data-slot="label"></span></a>
+  </template>
+
+  <template id="tpl-rank-row">
+    <tr class="rank-row" data-movie>
+      <td class="num rank-col-rank" data-slot="rank"></td>
+      <td class="rank-col-film">
+        <div class="rank-film-cell">
+          <div class="rank-poster" data-frame>
+            <img data-slot-img="poster" data-sizes="48px" alt="" loading="lazy" decoding="async">
+            <span class="frame-fallback" data-slot="fallbackTitle"></span>
+          </div>
+          <a class="row-link rank-title-link" data-href="movie"><span data-slot="title"></span></a>
+        </div>
+      </td>
+      <td class="num rank-col-year" data-slot="year"></td>
+      <td class="rank-col-director" data-slot="director"></td>
+      <td class="num rank-col-runtime" data-slot="runtime"></td>
+      <td class="num rank-col-rating">
+        <div class="rank-rating-cell">
+          <span class="rank-rating-val" data-slot="rating"></span>
+          <div class="rank-bar-track" aria-hidden="true">
+            <div class="rank-bar-fill" data-bar></div>
+          </div>
+        </div>
+      </td>
+      <td class="num rank-col-votes" data-slot="votes"></td>
+      <td class="num rank-col-mine" data-slot="mine"></td>
+      <td class="rank-col-actions">
+        <div class="row-actions">
+          <button type="button" class="btn-icon" data-action="toggle-compare" aria-pressed="false" aria-label="Compare">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M4 5h5v10H4zM11 5h5v10h-5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-icon" data-action="toggle-watch" aria-pressed="false" aria-label="Favorite">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M5 3.5h10v13l-5-3.5-5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </div>
+      </td>
     </tr>
   </template>
 

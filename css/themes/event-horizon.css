@@ -98,7 +98,8 @@
 [data-theme="event-horizon"] [data-sub="kaiju-monsters"] { --accent-sub: #F4A261; }
 [data-theme="event-horizon"] [data-sub="sci-fi-comedy"] { --accent-sub: #FFE066; }
 
-[data-theme="event-horizon"] .hero-title {
+[data-theme="event-horizon"] .hero-title,
+[data-theme="event-horizon"] .podium-card:first-child .podium-title {
   font-weight: 500;
   letter-spacing: -0.032em;
 }
