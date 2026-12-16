@@ -1,0 +1,279 @@
+{
+  "space-opera": {
+    "definition": "Grand adventure across space: empires, fleets, wars and heroic journeys between worlds.",
+    "strong": [
+      "starship",
+      "interstellar travel",
+      "galactic empire",
+      "space battle",
+      "intergalactic war",
+      "space fleet",
+      "starship battle",
+      "interstellar empire",
+      "space war",
+      "galactic war",
+      "space empire",
+      "space opera",
+      "space western"
+    ],
+    "support": [
+      "space colony",
+      "cosmic adventure",
+      "galaxy",
+      "space marine",
+      "space adventure",
+      "alien race",
+      "laser gun",
+      "bounty hunter",
+      "alien planet"
+    ],
+    "exclude": [],
+    "genres": []
+  },
+  "cyberpunk": {
+    "definition": "Cyberpunk films focus on high-tech, low-life urban environments where cybernetic enhancements, digital consciousness, and corporate control dominate, often featuring hacker culture, surveillance states, and the struggle for digital freedom. Films that emphasize space travel, alien contact, or time travel do not belong here.",
+    "strong": [
+      "neural interface",
+      "cybernetic enhancement",
+      "hacker culture",
+      "digital dystopia",
+      "cyberpunk"
+    ],
+    "support": [
+      "megacorporation",
+      "virtual reality",
+      "augmented reality",
+      "digital consciousness",
+      "cyber warfare",
+      "virtual space",
+      "cyber crime",
+      "hacker",
+      "cyborg",
+      "transhumanism",
+      "evil corporation",
+      "tech noir",
+      "cyberspace",
+      "virtual world"
+    ],
+    "exclude": [],
+    "genres": []
+  },
+  "time-travel": {
+    "definition": "Time Travel (incl. time loops) includes films that feature characters moving through time, either by machine, paradox, or temporal anomaly, with clear rules or consequences for changing the past or future. Films that merely mention 'future' or 'space' without time-related mechanics do not belong here.",
+    "strong": [
+      "time loop",
+      "time machine",
+      "time travel",
+      "time displacement",
+      "time anomaly",
+      "temporal rift",
+      "temporal displacement",
+      "temporal paradox",
+      "temporal loop",
+      "time paradox",
+      "time traveler"
+    ],
+    "support": [
+      "causal loop",
+      "temporal anomaly",
+      "paradox",
+      "alternate timeline",
+      "wormhole",
+      "changing the past or future"
+    ],
+    "exclude": [],
+    "genres": []
+  },
+  "dystopian": {
+    "definition": "Dystopian science fiction features a bleak, oppressive society where individual freedom is suppressed by authoritarian systems, environmental collapse, or technological control. It does not include utopian settings, space exploration, or alien invasion themes.",
+    "strong": [
+      "totalitarian regime",
+      "surveillance state",
+      "dystopian society",
+      "enforced conformity",
+      "dystopia",
+      "totalitarianism",
+      "death game"
+    ],
+    "support": [
+      "government control",
+      "censorship",
+      "rebellion",
+      "overpopulation",
+      "social collapse",
+      "class division",
+      "state surveillance",
+      "resource scarcity",
+      "surveillance",
+      "authoritarianism",
+      "oppression",
+      "caste system"
+    ],
+    "exclude": [],
+    "genres": []
+  },
+  "post-apocalyptic": {
+    "definition": "Post-Apocalyptic films depict a world after a catastrophic event that has destroyed most of human civilization, focusing on survival, decay, and the remnants of society. Films that focus on space exploration, futuristic utopias, or advanced technology without the context of a collapse do not belong here.",
+    "strong": [
+      "post-apocalyptic wasteland",
+      "nuclear holocaust",
+      "collapsed civilization",
+      "post-apocalyptic future",
+      "post-apocalyptic",
+      "post-apocalypse",
+      "zombie apocalypse"
+    ],
+    "support": [
+      "last survivor",
+      "end of world",
+      "environmental collapse",
+      "last human",
+      "post-nuclear",
+      "apocalypse",
+      "end of the world",
+      "wasteland",
+      "nuclear war",
+      "human extinction",
+      "last man on earth"
+    ],
+    "exclude": [],
+    "genres": []
+  },
+  "alien-contact": {
+    "definition": "Films that focus on direct interaction between humans and extraterrestrial beings, including first contact, invasion, communication, or the presence of aliens, with clear evidence of their intent or impact on human society.",
+    "strong": [
+      "alien invasion",
+      "first contact",
+      "alien language",
+      "alien attack",
+      "alien encounter",
+      "alien communication",
+      "alien signal",
+      "alien contact",
+      "alien abduction",
+      "flying saucer",
+      "ufo",
+      "alien infection"
+    ],
+    "support": [
+      "extraterrestrial",
+      "alien technology",
+      "alien ship",
+      "alien intelligence",
+      "alien threat",
+      "alien artifact",
+      "alien",
+      "alien life-form",
+      "extraterrestrial technology",
+      "aliens",
+      "alien possession",
+      "crash landing",
+      "invasion"
+    ],
+    "exclude": [],
+    "genres": []
+  },
+  "ai-robots": {
+    "definition": "Artificial minds and machines are central to the story.",
+    "strong": [
+      "robot rebellion",
+      "robot uprising",
+      "ai takeover",
+      "sentient machine",
+      "ai rebellion",
+      "robot war",
+      "artificial intelligence (a.i.)",
+      "killer robot",
+      "man vs machine",
+      "humanoid robot",
+      "android horror",
+      "human android relationship"
+    ],
+    "support": [
+      "artificial intelligence",
+      "robotics",
+      "robot",
+      "android",
+      "cyborg",
+      "giant robot",
+      "super computer",
+      "mecha"
+    ],
+    "exclude": [],
+    "genres": []
+  },
+  "sci-fi-horror": {
+    "definition": "Science fiction that sets out to frighten.",
+    "strong": [
+      "haunted spaceship",
+      "alien possession",
+      "sci-fi horror",
+      "body horror",
+      "android horror"
+    ],
+    "support": [
+      "alien infection",
+      "parasite",
+      "survival horror",
+      "gore",
+      "lovecraftian"
+    ],
+    "exclude": [],
+    "genres": [
+      27
+    ]
+  },
+  "kaiju-monsters": {
+    "definition": "Giant monsters, dinosaurs and dangerous creatures at the centre of the story.",
+    "strong": [
+      "kaiju battle",
+      "monster attack",
+      "atomic monster",
+      "kaiju rampage",
+      "kaiju attack",
+      "monster rampage",
+      "kaiju",
+      "giant monster",
+      "godzilla",
+      "gojira",
+      "creature feature",
+      "giant insect",
+      "dinosaur",
+      "giant animal",
+      "giant spider"
+    ],
+    "support": [
+      "mutant creature",
+      "giant beast",
+      "mutant monster",
+      "city destruction",
+      "monster",
+      "creature",
+      "animal attack",
+      "giant ape",
+      "mutation"
+    ],
+    "exclude": [],
+    "genres": []
+  },
+  "sci-fi-comedy": {
+    "definition": "Sci-Fi Comedy includes films that blend science fiction elements with comedic tone and style, where humor is a central theme and the sci-fi elements are used primarily for comedic effect, not for dramatic or existential purpose.",
+    "strong": [
+      "robot humor",
+      "time travel comedy",
+      "space comedy",
+      "science fiction comedy",
+      "spoof"
+    ],
+    "support": [
+      "parody",
+      "hilarious",
+      "satire",
+      "absurd"
+    ],
+    "exclude": [],
+    "genres": [
+      35
+    ]
+  }
+}

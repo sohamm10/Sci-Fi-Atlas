@@ -1,0 +1,449 @@
+{
+ "348": {
+  "add": [],
+  "remove": [
+   "space-opera",
+   "dystopian"
+  ],
+  "reason": "-space-opera: contained or near-Earth story, not a space epic; -dystopian: oppressive society is not the subject"
+ },
+ "62": {
+  "add": [],
+  "remove": [
+   "space-opera"
+  ],
+  "reason": "-space-opera: contained or near-Earth story, not a space epic"
+ },
+ "679": {
+  "add": [],
+  "remove": [
+   "space-opera"
+  ],
+  "reason": "-space-opera: contained or near-Earth story, not a space epic"
+ },
+ "696506": {
+  "add": [],
+  "remove": [
+   "space-opera"
+  ],
+  "reason": "-space-opera: contained or near-Earth story, not a space epic"
+ },
+ "4437": {
+  "add": [],
+  "remove": [
+   "space-opera"
+  ],
+  "reason": "-space-opera: contained or near-Earth story, not a space epic"
+ },
+ "10540": {
+  "add": [],
+  "remove": [
+   "space-opera"
+  ],
+  "reason": "-space-opera: contained or near-Earth story, not a space epic"
+ },
+ "9425": {
+  "add": [],
+  "remove": [
+   "space-opera"
+  ],
+  "reason": "-space-opera: contained or near-Earth story, not a space epic"
+ },
+ "218": {
+  "add": [],
+  "remove": [
+   "cyberpunk",
+   "dystopian"
+  ],
+  "reason": "-cyberpunk: no high-tech low-life or cyberspace focus; -dystopian: oppressive society is not the subject"
+ },
+ "63": {
+  "add": [],
+  "remove": [
+   "cyberpunk"
+  ],
+  "reason": "-cyberpunk: no high-tech low-life or cyberspace focus"
+ },
+ "45612": {
+  "add": [],
+  "remove": [
+   "cyberpunk"
+  ],
+  "reason": "-cyberpunk: no high-tech low-life or cyberspace focus"
+ },
+ "1103": {
+  "add": [],
+  "remove": [
+   "cyberpunk",
+   "post-apocalyptic"
+  ],
+  "reason": "-cyberpunk: no high-tech low-life or cyberspace focus; -post-apocalyptic: society has not ended in the story"
+ },
+ "12088": {
+  "add": [],
+  "remove": [
+   "cyberpunk"
+  ],
+  "reason": "-cyberpunk: no high-tech low-life or cyberspace focus"
+ },
+ "242095": {
+  "add": [],
+  "remove": [
+   "cyberpunk"
+  ],
+  "reason": "-cyberpunk: no high-tech low-life or cyberspace focus"
+ },
+ "220289": {
+  "add": [],
+  "remove": [
+   "time-travel"
+  ],
+  "reason": "-time-travel: parallel realities, not time travel"
+ },
+ "157336": {
+  "add": [],
+  "remove": [
+   "dystopian",
+   "ai-robots"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject; -ai-robots: no artificial mind at the centre"
+ },
+ "11": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "438631": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "137113": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "17431": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "280": {
+  "add": [],
+  "remove": [
+   "dystopian",
+   "post-apocalyptic"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject; -post-apocalyptic: society has not ended in the story"
+ },
+ "283566": {
+  "add": [],
+  "remove": [
+   "dystopian",
+   "alien-contact",
+   "ai-robots"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject; -alien-contact: aliens are background, not the subject; -ai-robots: no artificial mind at the centre"
+ },
+ "15137": {
+  "add": [],
+  "remove": [
+   "dystopian",
+   "alien-contact",
+   "ai-robots"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject; -alien-contact: aliens are background, not the subject; -ai-robots: no artificial mind at the centre"
+ },
+ "22843": {
+  "add": [],
+  "remove": [
+   "dystopian",
+   "alien-contact",
+   "ai-robots"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject; -alien-contact: aliens are background, not the subject; -ai-robots: no artificial mind at the centre"
+ },
+ "18491": {
+  "add": [],
+  "remove": [
+   "dystopian",
+   "alien-contact",
+   "ai-robots"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject; -alien-contact: aliens are background, not the subject; -ai-robots: no artificial mind at the centre"
+ },
+ "75629": {
+  "add": [],
+  "remove": [
+   "dystopian",
+   "alien-contact",
+   "ai-robots"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject; -alien-contact: aliens are background, not the subject; -ai-robots: no artificial mind at the centre"
+ },
+ "21832": {
+  "add": [],
+  "remove": [
+   "dystopian",
+   "alien-contact",
+   "ai-robots"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject; -alien-contact: aliens are background, not the subject; -ai-robots: no artificial mind at the centre"
+ },
+ "6479": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "61791": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "8810": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "18": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "107985": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: society has not ended in the story"
+ },
+ "1300968": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: society has not ended in the story"
+ },
+ "131631": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: society has not ended in the story"
+ },
+ "13648": {
+  "add": [],
+  "remove": [
+   "post-apocalyptic"
+  ],
+  "reason": "-post-apocalyptic: society has not ended in the story"
+ },
+ "644": {
+  "add": [],
+  "remove": [
+   "alien-contact",
+   "dystopian"
+  ],
+  "reason": "-alien-contact: aliens are background, not the subject; -dystopian: oppressive society is not the subject"
+ },
+ "299534": {
+  "add": [],
+  "remove": [
+   "alien-contact"
+  ],
+  "reason": "-alien-contact: aliens are background, not the subject"
+ },
+ "330459": {
+  "add": [],
+  "remove": [
+   "alien-contact"
+  ],
+  "reason": "-alien-contact: aliens are background, not the subject"
+ },
+ "7453": {
+  "add": [],
+  "remove": [
+   "alien-contact",
+   "ai-robots"
+  ],
+  "reason": "-alien-contact: aliens are background, not the subject; -ai-robots: no artificial mind at the centre"
+ },
+ "1400940": {
+  "add": [],
+  "remove": [
+   "ai-robots"
+  ],
+  "reason": "-ai-robots: no artificial mind at the centre"
+ },
+ "646380": {
+  "add": [],
+  "remove": [
+   "ai-robots"
+  ],
+  "reason": "-ai-robots: no artificial mind at the centre"
+ },
+ "68726": {
+  "add": [],
+  "remove": [
+   "ai-robots",
+   "dystopian"
+  ],
+  "reason": "-ai-robots: no artificial mind at the centre; -dystopian: oppressive society is not the subject"
+ },
+ "792307": {
+  "add": [],
+  "remove": [
+   "sci-fi-horror"
+  ],
+  "reason": "-sci-fi-horror: not a horror film"
+ },
+ "1061474": {
+  "add": [],
+  "remove": [
+   "kaiju-monsters"
+  ],
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+ },
+ "408220": {
+  "add": [],
+  "remove": [
+   "kaiju-monsters"
+  ],
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+ },
+ "31682": {
+  "add": [],
+  "remove": [
+   "kaiju-monsters"
+  ],
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+ },
+ "363088": {
+  "add": [],
+  "remove": [
+   "kaiju-monsters"
+  ],
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+ },
+ "9354": {
+  "add": [],
+  "remove": [
+   "kaiju-monsters"
+  ],
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+ },
+ "841": {
+  "add": [],
+  "remove": [
+   "kaiju-monsters"
+  ],
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+ },
+ "9426": {
+  "add": [],
+  "remove": [
+   "kaiju-monsters"
+  ],
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+ },
+ "10344": {
+  "add": [],
+  "remove": [
+   "kaiju-monsters"
+  ],
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+ },
+ "933260": {
+  "add": [],
+  "remove": [
+   "sci-fi-comedy"
+  ],
+  "reason": "-sci-fi-comedy: not primarily a comedy"
+ },
+ "8337": {
+  "add": [],
+  "remove": [
+   "sci-fi-comedy"
+  ],
+  "reason": "-sci-fi-comedy: not primarily a comedy"
+ },
+ "687163": {
+  "add": [],
+  "remove": [
+   "sci-fi-comedy"
+  ],
+  "reason": "-sci-fi-comedy: not primarily a comedy"
+ },
+ "1927": {
+  "add": [],
+  "remove": [
+   "kaiju-monsters"
+  ],
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+ },
+ "8814": {
+  "add": [],
+  "remove": [
+   "kaiju-monsters"
+  ],
+  "reason": "-kaiju-monsters: no giant monster or creature at the centre"
+ },
+ "39324": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "837": {
+  "add": [],
+  "remove": [
+   "dystopian"
+  ],
+  "reason": "-dystopian: oppressive society is not the subject"
+ },
+ "10681": {
+  "add": [
+   "post-apocalyptic"
+  ],
+  "remove": [],
+  "reason": "+post-apocalyptic: set after the collapse of Earth"
+ },
+ "603": {
+  "add": [
+   "post-apocalyptic"
+  ],
+  "remove": [],
+  "reason": "+post-apocalyptic: set after the collapse of Earth"
+ },
+ "1255": {
+  "add": [
+   "kaiju-monsters"
+  ],
+  "remove": [],
+  "reason": "+kaiju-monsters: creature film"
+ },
+ "9362": {
+  "add": [
+   "kaiju-monsters"
+  ],
+  "remove": [],
+  "reason": "+kaiju-monsters: creature film"
+ }
+}

@@ -2,4 +2,9 @@
 PROMPT.md
 reports/agent-log.jsonl
 __pycache__/
+*.pyc
 .cache/
+sample/
+*.tmp
+*.log
+.claude/
