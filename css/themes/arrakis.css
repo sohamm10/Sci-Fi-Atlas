@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Theme: Arrakis
+   Desert parchment, Archivo width 125 heavy display, grain texture, warm tint
+   ========================================================================== */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../../assets/fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../../assets/fonts/archivo-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D1, U+02D3-02FF, U+0300-0302, U+0306-0307, U+030A, U+030C, U+031B, U+0323-0328, U+0331, U+0335, U+0338, U+0391-03C9, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+[data-theme="arrakis"] {
+  color-scheme: light;
+
+  --bg: #E9D8BC;
+  --surface: #F3E7D3;
+  --surface-2: #DEC8A4;
+  --ink: #2B1B12;
+  --ink-muted: #583F30;
+  /* #C8501E is 3.04:1 on #E9D8BC; #922F07 achieves 5.69:1 on bg and 4.89:1 on surface-2 */
+  --accent: #922F07;
+  --accent-ink: #FDF6EA;
+  --accent-2: #C8501E;
+  --border: #C4AE8A;
+  --border-strong: #7A5F4C;
+  --focus-ring: #922F07;
+  --selection-bg: #922F07;
+  --selection-ink: #FDF6EA;
+  --scrollbar-track: #DEC8A4;
+  --scrollbar-thumb: #8A6F5A;
+  --scrim-rgb: 233, 216, 188;
+
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+  --font-label: "Archivo", system-ui, sans-serif;
+
+  --display-weight: 850;
+  --display-width: 125;
+  --display-leading: 0.94;
+  --display-case: none;
+  --tracking-display: -0.02em;
+  --tracking-label: 0.14em;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --border-width: 1px;
+
+  --frame-bg: #DEC8A4;
+  --img-filter: sepia(0.2) saturate(1.06) contrast(1.03);
+  --img-blend: normal;
+  /* Tiny inline SVG paper/sand grain texture */
+  --surface-texture:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(200, 80, 30, 0.08), transparent 70%);
+
+  --dur-fast: 240ms;
+  --dur-ui: 500ms;
+  --dur-img: 500ms;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Ensure body copy uses standard Archivo width while display uses 125 */
+[data-theme="arrakis"] body,
+[data-theme="arrakis"] p,
+[data-theme="arrakis"] td,
+[data-theme="arrakis"] input,
+[data-theme="arrakis"] select,
+[data-theme="arrakis"] textarea {
+  font-variation-settings: "wdth" 100;
+}
+
+[data-theme="arrakis"] h1,
+[data-theme="arrakis"] h2,
+[data-theme="arrakis"] h3,
+[data-theme="arrakis"] .wordmark,
+[data-theme="arrakis"] .tile-name,
+[data-theme="arrakis"] .top-rank,
+[data-theme="arrakis"] .top-title,
+[data-theme="arrakis"] .compare-title {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+}
+
+/* Generous calm breathing space */
+[data-theme="arrakis"] .home-section {
+  padding-top: clamp(3rem, 6vw, 5.25rem);
+}
+
+[data-theme="arrakis"] .card-body {
+  padding: 0.95rem;
+}
+
+[data-theme="arrakis"] .movie-grid {
+  gap: 1.35rem;
+}
+
+/* Subgenre accents tuned for Arrakis (>= 4.5:1 on bg & surface-2) */
+[data-theme="arrakis"] [data-sub="space-opera"] { --accent-sub: #84330B; }
+[data-theme="arrakis"] [data-sub="cyberpunk"] { --accent-sub: #742956; }
+[data-theme="arrakis"] [data-sub="time-travel"] { --accent-sub: #473878; }
+[data-theme="arrakis"] [data-sub="dystopian"] { --accent-sub: #822121; }
+[data-theme="arrakis"] [data-sub="post-apocalyptic"] { --accent-sub: #6D400E; }
+[data-theme="arrakis"] [data-sub="alien-contact"] { --accent-sub: #1F543B; }
+[data-theme="arrakis"] [data-sub="ai-robots"] { --accent-sub: #1E4A60; }
+[data-theme="arrakis"] [data-sub="sci-fi-horror"] { --accent-sub: #7E1B24; }
+[data-theme="arrakis"] [data-sub="kaiju-monsters"] { --accent-sub: #922F07; }
+[data-theme="arrakis"] [data-sub="sci-fi-comedy"] { --accent-sub: #624505; }

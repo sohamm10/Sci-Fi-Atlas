@@ -1,22 +1,898 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="event-horizon" data-route="home">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sci-Fi Atlas</title>
-<meta name="description" content="Sci-Fi Atlas is being built.">
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 2rem;
-         box-sizing: border-box; background: #07080b; color: #f2eee6;
-         font-family: system-ui, sans-serif; }
-  h1 { margin: 0; font-size: clamp(3rem, 12vw, 8rem); line-height: .95; letter-spacing: -.04em; }
-  p { margin: 1.5rem 0 0; color: #ffb454; font-size: 1.125rem; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sci-Fi Atlas</title>
+  <meta name="description" content="Explore, sort and compare the best science fiction films in ten subgenres, with TMDB ratings, five themes and your own notes.">
+  <meta property="og:title" content="Sci-Fi Atlas">
+  <meta property="og:description" content="Explore, sort and compare the best science fiction films in ten subgenres.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sci-Fi Atlas">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <script src="js/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/themes/event-horizon.css">
+  <link rel="stylesheet" href="css/themes/neo-kyoto.css">
+  <link rel="stylesheet" href="css/themes/orbital-white.css">
+  <link rel="stylesheet" href="css/themes/arrakis.css">
+  <link rel="stylesheet" href="css/themes/phosphor.css">
 </head>
 <body>
-<main>
-  <h1>Sci-Fi Atlas</h1>
-  <p>Coming soon.</p>
-</main>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#/">
+        <svg class="wordmark-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-28 12 12)" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+        </svg>
+        <span>Sci-Fi Atlas</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#/browse" data-nav="browse">Browse</a>
+        <a href="#/compare" data-nav="compare">Compare</a>
+        <a href="#/making-of" data-nav="making-of">Making-of</a>
+      </nav>
+
+      <button type="button" class="btn-themes" data-action="open-themes">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 2.8A7.2 7.2 0 0 1 10 17.2Z" fill="currentColor"/>
+        </svg>
+        <span>Themes</span>
+      </button>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="noscript-banner" role="alert">
+      Sci-Fi Atlas needs JavaScript to show its films. Turn it on and reload the page.
+    </div>
+  </noscript>
+
+  <main id="main" tabindex="-1">
+    <div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+    <div id="loading" class="state-panel loading-panel" role="status">
+      <p class="eyebrow">Loading</p>
+      <p class="state-title">Loading the films&hellip;</p>
+      <div class="loading-bar" aria-hidden="true"></div>
+    </div>
+
+    <div id="load-error" class="state-panel error-panel" role="alert" hidden>
+      <p class="eyebrow">Something went wrong</p>
+      <p class="state-title">The films could not be loaded.</p>
+      <p class="state-copy">Check your connection, then try again.</p>
+      <button type="button" class="btn btn-primary" data-action="retry">Retry</button>
+    </div>
+
+    <!-- HOME VIEW -->
+    <section class="view view-home" data-view="home" hidden>
+      <article class="hero" data-hero>
+        <div class="hero-backdrop" data-frame>
+          <img data-slot-img="backdrop" data-sizes="100vw" alt="" loading="eager" fetchpriority="high" decoding="async">
+          <span class="frame-fallback" data-slot="fallbackTitle"></span>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="hero-kicker">Today's film</p>
+          <h1 class="hero-title" tabindex="-1">
+            <a class="hero-link" data-href="movie">
+              <span data-slot="title">Sci-Fi Atlas</span>
+            </a>
+          </h1>
+          <p class="hero-tagline" data-slot="tagline"></p>
+          <dl class="hero-meta">
+            <div class="meta-pair">
+              <dt>Year</dt>
+              <dd data-slot="year"></dd>
+            </div>
+            <div class="meta-pair">
+              <dt>Runtime</dt>
+              <dd data-slot="runtime"></dd>
+            </div>
+            <div class="meta-pair">
+              <dt>Directed by</dt>
+              <dd data-slot="director"></dd>
+            </div>
+            <div class="meta-pair">
+              <dt>TMDB rating</dt>
+              <dd><strong data-slot="rating"></strong> <span class="meta-sub" data-slot="votes"></span></dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+
+      <div class="edition-strip">
+        <div class="edition-lead">
+          <span class="eyebrow">Ten subgenres, ranked</span>
+          <p class="edition-dek">The fifty best films in each corner of science fiction, ranked by TMDB rating and how many people voted.</p>
+        </div>
+        <dl class="edition-stats">
+          <div>
+            <dt>Films</dt>
+            <dd data-slot="movieCount"></dd>
+          </div>
+          <div>
+            <dt>Data from</dt>
+            <dd data-slot="fetchedAt"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <section class="home-section" aria-labelledby="heading-subgenres">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">Explore</p>
+            <h2 id="heading-subgenres">Ten Subgenres</h2>
+          </div>
+          <a class="section-link" href="#/browse">Browse all films</a>
+        </header>
+        <div class="subgenre-mosaic" data-list="tiles"></div>
+      </section>
+
+      <section class="home-section" aria-labelledby="heading-top10">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">Overall</p>
+            <h2 id="heading-top10">Top Ten Films</h2>
+          </div>
+          <a class="section-link" href="#/browse?sort=weighted&amp;dir=desc">See full ranking</a>
+        </header>
+        <ol class="top10-list" data-list="top10"></ol>
+      </section>
+    </section>
+
+    <!-- BROWSE VIEW -->
+    <section class="view view-browse" data-view="browse" hidden>
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">All films</p>
+          <h1 tabindex="-1">Browse the Atlas</h1>
+        </div>
+      </header>
+
+      <div class="browse-layout">
+        <aside class="browse-rail" aria-label="Catalogue filters">
+          <details id="filter-panel" open>
+            <summary class="filter-summary">
+              <span>Filters &amp; Sort</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+              </svg>
+            </summary>
+
+            <form id="filters" class="filters-form">
+              <div class="filter-group">
+                <label class="field-label" for="filter-q">Search title, director or cast</label>
+                <input id="filter-q" type="search" name="q" placeholder="e.g. Solaris, Tarkovsky" autocomplete="off">
+              </div>
+
+              <fieldset class="filter-group sub-fieldset">
+                <legend class="field-label">Subgenres</legend>
+                <div class="sub-options" data-list="subOptions"></div>
+              </fieldset>
+
+              <div class="filter-row-2">
+                <div class="filter-group">
+                  <label class="field-label" for="filter-decade">Decade</label>
+                  <select id="filter-decade" name="decade">
+                    <option value="">All decades</option>
+                    <option value="2020">2020s</option>
+                    <option value="2010">2010s</option>
+                    <option value="2000">2000s</option>
+                    <option value="1990">1990s</option>
+                    <option value="1980">1980s</option>
+                    <option value="1970">1970s</option>
+                    <option value="1960">1960s</option>
+                    <option value="1950">1950s &amp; earlier</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label class="field-label" for="filter-min">
+                    Min TMDB rating: <output for="filter-min" data-slot="minOut">0</output>
+                  </label>
+                  <input id="filter-min" type="range" name="min" min="0" max="9" step="0.5" value="0">
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <span class="field-label">Runtime (minutes)</span>
+                <div class="runtime-inputs">
+                  <label class="visually-hidden" for="filter-rmin">Minimum runtime in minutes</label>
+                  <input id="filter-rmin" type="number" name="rmin" min="0" max="600" step="5" placeholder="Min">
+                  <span aria-hidden="true">&ndash;</span>
+                  <label class="visually-hidden" for="filter-rmax">Maximum runtime in minutes</label>
+                  <input id="filter-rmax" type="number" name="rmax" min="0" max="600" step="5" placeholder="Max">
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <label class="check-option">
+                  <input type="checkbox" name="watch">
+                  <span>Watchlist only</span>
+                </label>
+              </div>
+
+              <div class="filter-group">
+                <label class="field-label" for="filter-sort">Sort by</label>
+                <div class="sort-controls">
+                  <select id="filter-sort" name="sort">
+                    <option value="weighted">Weighted score</option>
+                    <option value="rating">TMDB rating</option>
+                    <option value="votes">Votes</option>
+                    <option value="year">Year</option>
+                    <option value="runtime">Runtime</option>
+                    <option value="title">Title</option>
+                    <option value="mine">My rating</option>
+                  </select>
+                  <button type="button" class="btn btn-icon-text" data-action="toggle-dir" data-dir="desc" aria-label="Toggle sort direction">
+                    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                      <path d="M10 4v12m0 0l-4-4m4 4l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+                    </svg>
+                    <span class="dir-label">Desc</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="filter-actions">
+                <div class="view-switch" role="group" aria-label="Display layout">
+                  <button type="button" class="btn-seg" data-action="set-view" data-value="grid" aria-pressed="true">Grid</button>
+                  <button type="button" class="btn-seg" data-action="set-view" data-value="table" aria-pressed="false">Table</button>
+                </div>
+                <button type="button" class="btn btn-ghost" data-action="clear-filters">Clear filters</button>
+              </div>
+            </form>
+          </details>
+        </aside>
+
+        <div class="browse-results">
+          <div class="results-bar">
+            <p class="result-count" data-slot="resultCount"></p>
+          </div>
+
+          <article class="sub-intro-block" data-block="subIntro" hidden>
+            <div class="sub-intro-head">
+              <h2 data-slot="subName"></h2>
+              <span class="ai-label">AI-written introduction</span>
+            </div>
+            <p class="sub-intro-copy" data-slot="subIntro"></p>
+          </article>
+
+          <div class="movie-grid" data-list="grid"></div>
+
+          <div class="table-wrap" data-block="table" hidden>
+            <table class="data-table films-table">
+              <thead>
+                <tr>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort-key="weighted">Rank</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort-key="title">Title</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort-key="year">Year</button></th>
+                  <th scope="col">Director</th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort-key="runtime">Runtime</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort-key="rating">TMDB rating</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort-key="votes">Votes</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort-key="mine">Mine</button></th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody data-list="rows"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" data-block="empty" hidden>
+            <p class="eyebrow">No Matches</p>
+            <p class="state-title">No films fit the active filters.</p>
+            <p class="state-copy">Try widening the decade, lowering the minimum TMDB rating, or clearing search terms.</p>
+          </div>
+
+          <div class="show-more-wrap">
+            <button type="button" class="btn btn-secondary" data-action="show-more" hidden>Show more films</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOVIE DOSSIER VIEW -->
+    <section class="view view-movie" data-view="movie" hidden>
+      <div class="movie-hero">
+        <div class="movie-backdrop" data-frame>
+          <img data-slot-img="backdrop" data-sizes="100vw" alt="" loading="eager" decoding="async">
+          <span class="frame-fallback" data-slot="fallbackTitle"></span>
+        </div>
+        <div class="movie-backdrop-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="movie-dossier">
+        <div class="movie-poster-col">
+          <div class="movie-poster" data-frame>
+            <img data-slot-img="poster" data-sizes="(max-width: 640px) 46vw, 280px" alt="" loading="eager" decoding="async">
+            <span class="frame-fallback" data-slot="fallbackTitle"></span>
+          </div>
+
+          <div class="movie-actions">
+            <button type="button" class="btn btn-secondary" data-action="toggle-compare" aria-pressed="false">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <path d="M4 5h5v10H4zM11 5h5v10h-5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Compare</span>
+            </button>
+            <button type="button" class="btn btn-secondary" data-action="toggle-watch" aria-pressed="false">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <path d="M5 3.5h10v13l-5-3.5-5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Watchlist</span>
+            </button>
+          </div>
+
+          <div class="movie-external">
+            <a class="ext-link" data-href="tmdb" target="_blank" rel="noopener">View on TMDB</a>
+            <a class="ext-link" data-href="imdb" target="_blank" rel="noopener">View on IMDb</a>
+          </div>
+        </div>
+
+        <div class="movie-main-col">
+          <header class="movie-header">
+            <p class="eyebrow">Overall rank <span data-slot="overallRank"></span></p>
+            <h1 class="movie-title" tabindex="-1" data-slot="title"></h1>
+            <p class="movie-original" data-slot="originalTitle"></p>
+            <p class="movie-tagline" data-slot="tagline"></p>
+          </header>
+
+          <dl class="movie-metrics">
+            <div class="metric-box">
+              <dt>TMDB rating</dt>
+              <dd data-slot="rating"></dd>
+            </div>
+            <div class="metric-box">
+              <dt>Weighted score</dt>
+              <dd data-slot="weighted"></dd>
+            </div>
+            <div class="metric-box">
+              <dt>Votes</dt>
+              <dd data-slot="votes"></dd>
+            </div>
+            <div class="metric-box">
+              <dt>Year</dt>
+              <dd data-slot="year"></dd>
+            </div>
+            <div class="metric-box">
+              <dt>Runtime</dt>
+              <dd data-slot="runtime"></dd>
+            </div>
+            <div class="metric-box">
+              <dt>Director</dt>
+              <dd data-slot="director"></dd>
+            </div>
+          </dl>
+
+          <div class="movie-chips" data-list="chips" aria-label="Subgenres"></div>
+
+          <section class="movie-plot" aria-labelledby="heading-synopsis">
+            <h2 id="heading-synopsis">Plot</h2>
+            <p class="overview-copy" data-slot="overview"></p>
+          </section>
+
+          <aside class="editorial-take" data-block="take" hidden>
+            <p class="ai-label">Claude's take: AI-written opinion</p>
+            <p class="take-copy" data-slot="take"></p>
+          </aside>
+
+          <section class="movie-cast" aria-labelledby="heading-cast">
+            <h2 id="heading-cast">Cast</h2>
+            <ul class="cast-list" data-list="cast"></ul>
+          </section>
+
+          <section class="movie-notes-section" aria-labelledby="heading-notes">
+            <h2 id="heading-notes">My rating and note</h2>
+            <form id="my-notes" class="notes-form">
+              <div class="notes-rating-row">
+                <label class="field-label" for="my-rating">My rating</label>
+                <div class="range-with-output">
+                  <input id="my-rating" type="range" name="mine" min="1" max="10" step="0.5" value="7">
+                  <output class="rating-output" for="my-rating" data-slot="mineOut">&mdash;</output>
+                </div>
+              </div>
+
+              <div class="notes-text-row">
+                <label class="field-label" for="my-note">Note (saved only in this browser)</label>
+                <textarea id="my-note" name="note" maxlength="1000" rows="4" placeholder="Record impressions, cinematography notes, or double-feature pairings&hellip;"></textarea>
+              </div>
+
+              <div class="notes-footer">
+                <button type="button" class="btn btn-ghost" data-action="clear-mine">Clear rating &amp; note</button>
+                <span class="save-status" data-slot="saveStatus" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARE VIEW -->
+    <section class="view view-compare" data-view="compare" hidden>
+      <header class="view-header">
+        <div>
+          <p class="eyebrow">Side by side</p>
+          <h1 tabindex="-1">Compare Films</h1>
+        </div>
+      </header>
+
+      <div class="compare-picker">
+        <label class="field-label" for="compare-add-input">Add a film to compare (up to 4)</label>
+        <input id="compare-add-input" type="search" name="add" placeholder="Type a title to add&hellip;" autocomplete="off">
+        <div class="compare-suggestions" data-list="suggestions" role="region" aria-label="Search suggestions"></div>
+      </div>
+
+      <div class="empty-state" data-block="compareEmpty" hidden>
+        <p class="eyebrow">Nothing here yet</p>
+        <p class="state-title">No films selected for comparison.</p>
+        <p class="state-copy">Search above, or choose Compare on any film. You can compare up to four.</p>
+      </div>
+
+      <div class="compare-table-wrap" data-block="compareTable" hidden>
+        <table class="data-table compare-table">
+          <thead>
+            <tr data-list="heads">
+              <th scope="col" class="compare-corner">Metric</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row="rating">
+              <th scope="row">TMDB rating</th>
+            </tr>
+            <tr data-row="votes">
+              <th scope="row">Votes</th>
+            </tr>
+            <tr data-row="weighted">
+              <th scope="row">Weighted score</th>
+            </tr>
+            <tr data-row="year">
+              <th scope="row">Year</th>
+            </tr>
+            <tr data-row="runtime">
+              <th scope="row">Runtime</th>
+            </tr>
+            <tr data-row="director">
+              <th scope="row">Director</th>
+            </tr>
+            <tr data-row="subgenres">
+              <th scope="row">Subgenres</th>
+            </tr>
+            <tr data-row="mine">
+              <th scope="row">My rating</th>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="compare-chart-section" aria-labelledby="heading-compare-bars">
+        <h2 id="heading-compare-bars">TMDB ratings</h2>
+        <div class="bars-chart" data-list="bars"></div>
+      </section>
+    </section>
+
+    <!-- MAKING-OF VIEW -->
+    <section class="view view-making-of" data-view="making-of" hidden>
+      <article class="making-article">
+        <header class="article-header">
+          <p class="eyebrow">Behind the site</p>
+          <h1 tabindex="-1">Making of Sci-Fi Atlas</h1>
+          <p class="article-intro" data-slot="intro"></p>
+          <dl class="article-meta">
+            <div>
+              <dt>Start to finish</dt>
+              <dd data-slot="elapsed"></dd>
+            </div>
+            <div>
+              <dt>Waiting for approval</dt>
+              <dd data-slot="waiting"></dd>
+            </div>
+            <div>
+              <dt>Report date</dt>
+              <dd data-slot="generatedAt"></dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="article-section" aria-labelledby="heading-prose">
+          <h2 id="heading-prose">How it works</h2>
+          <div class="prose-columns">
+            <p>
+              The site is plain HTML, CSS and JavaScript, with no framework and no build step. It reads one saved file of TMDB data and never calls the TMDB API itself; only the pictures load from TMDB.
+            </p>
+            <p>
+              Films are ranked by a weighted score: (votes &times; rating + 1,000 &times; average) &divide; (votes + 1,000). A film with few votes is pulled towards the average, so a handful of fans can't push it to the top. Most lists need at least 500 votes; Cyberpunk and Kaiju &amp; Monsters go down to 100 to reach fifty films.
+            </p>
+            <p>
+              Keyword rules sort films into subgenres: a local AI model drafted them, and Claude corrected them and checked every placement. The short opinions and introductions are written by AI and labelled.
+            </p>
+          </div>
+        </section>
+
+        <section class="article-section" aria-labelledby="heading-agents">
+          <h2 id="heading-agents">Who built what</h2>
+          <p class="section-caption">Five AI agents built this site. Each figure says whether it was measured or estimated.</p>
+          <div class="table-wrap">
+            <table class="data-table agent-table">
+              <thead>
+                <tr>
+                  <th scope="col">Agent</th>
+                  <th scope="col">Model</th>
+                  <th scope="col">Built</th>
+                  <th scope="col" class="num">Tasks</th>
+                  <th scope="col" class="num">Time</th>
+                  <th scope="col" class="num">Tokens in</th>
+                  <th scope="col" class="num">Tokens out</th>
+                  <th scope="col" class="num">Cost</th>
+                  <th scope="col" class="num">Extra</th>
+                  <th scope="col" class="num">Share</th>
+                </tr>
+              </thead>
+              <tbody data-list="agents"></tbody>
+              <tfoot data-list="agentTotal"></tfoot>
+            </table>
+          </div>
+        </section>
+
+        <section class="article-section" aria-labelledby="heading-contrib">
+          <h2 id="heading-contrib">Share of the project</h2>
+          <div class="bars-chart" data-list="contribution"></div>
+        </section>
+
+        <section class="article-section" aria-labelledby="heading-report-notes">
+          <h2 id="heading-report-notes">How the numbers were worked out</h2>
+          <ul class="report-notes" data-list="notes"></ul>
+        </section>
+      </article>
+    </section>
+
+    <!-- NOT-FOUND VIEW -->
+    <section class="view view-not-found" data-view="not-found" hidden>
+      <div class="state-panel not-found-panel">
+        <p class="eyebrow">404</p>
+        <h1 tabindex="-1">Page not found</h1>
+        <p class="state-copy">That page or film isn't in the Atlas.</p>
+        <div class="state-actions">
+          <a class="btn btn-primary" href="#/">Back to home</a>
+          <a class="btn btn-secondary" href="#/browse">Browse all films</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="compare-tray" class="compare-tray" aria-label="Compare selection" hidden>
+    <div class="tray-inner">
+      <p class="tray-status">
+        <strong data-slot="trayCount">0</strong> films to compare
+      </p>
+      <div class="tray-actions">
+        <a class="btn btn-primary" data-href="compare">Open Compare</a>
+        <button type="button" class="btn btn-ghost" data-action="clear-compare">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-tmdb">
+        <a class="tmdb-link" href="https://www.themoviedb.org/" target="_blank" rel="noopener">
+          <img class="tmdb-logo" src="assets/img/tmdb-logo.svg" alt="The Movie Database (TMDB)" width="112" height="15">
+        </a>
+        <p>This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
+      </div>
+      <div class="footer-meta">
+        <p>A personal, non-commercial demo.</p>
+        <p>TMDB data from <span data-slot="fetchedAt"></span></p>
+        <p><a href="https://github.com/sohamm10/Sci-Fi-Atlas" target="_blank" rel="noopener">Source on GitHub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="theme-dialog" class="theme-dialog" aria-labelledby="theme-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">Themes</p>
+        <h2 id="theme-dialog-title">Choose a theme</h2>
+      </div>
+      <button type="button" class="btn btn-icon dialog-close" data-action="close-dialog" aria-label="Close theme picker">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="theme-grid">
+      <button type="button" class="theme-choice" data-set-theme="event-horizon" aria-pressed="true">
+        <div class="theme-preview" data-theme="event-horizon" aria-hidden="true">
+          <div class="preview-bar">
+            <span class="preview-dot"></span>
+            <span class="preview-line"></span>
+          </div>
+          <div class="preview-body">
+            <span class="preview-poster"></span>
+            <span class="preview-stack">
+              <span class="preview-title"></span>
+              <span class="preview-rule"></span>
+              <span class="preview-pill"></span>
+            </span>
+          </div>
+        </div>
+        <span class="theme-meta">
+          <strong>Event Horizon</strong>
+          <span>Dark cinema, tall serifs, slow fades</span>
+        </span>
+      </button>
+
+      <button type="button" class="theme-choice" data-set-theme="neo-kyoto" aria-pressed="false">
+        <div class="theme-preview" data-theme="neo-kyoto" aria-hidden="true">
+          <div class="preview-bar">
+            <span class="preview-dot"></span>
+            <span class="preview-line"></span>
+          </div>
+          <div class="preview-body">
+            <span class="preview-poster"></span>
+            <span class="preview-stack">
+              <span class="preview-title"></span>
+              <span class="preview-rule"></span>
+              <span class="preview-pill"></span>
+            </span>
+          </div>
+        </div>
+        <span class="theme-meta">
+          <strong>Neo-Kyoto</strong>
+          <span>Dense, sharp and fast</span>
+        </span>
+      </button>
+
+      <button type="button" class="theme-choice" data-set-theme="orbital-white" aria-pressed="false">
+        <div class="theme-preview" data-theme="orbital-white" aria-hidden="true">
+          <div class="preview-bar">
+            <span class="preview-dot"></span>
+            <span class="preview-line"></span>
+          </div>
+          <div class="preview-body">
+            <span class="preview-poster"></span>
+            <span class="preview-stack">
+              <span class="preview-title"></span>
+              <span class="preview-rule"></span>
+              <span class="preview-pill"></span>
+            </span>
+          </div>
+        </div>
+        <span class="theme-meta">
+          <strong>Orbital White</strong>
+          <span>Bright spacecraft interior</span>
+        </span>
+      </button>
+
+      <button type="button" class="theme-choice" data-set-theme="arrakis" aria-pressed="false">
+        <div class="theme-preview" data-theme="arrakis" aria-hidden="true">
+          <div class="preview-bar">
+            <span class="preview-dot"></span>
+            <span class="preview-line"></span>
+          </div>
+          <div class="preview-body">
+            <span class="preview-poster"></span>
+            <span class="preview-stack">
+              <span class="preview-title"></span>
+              <span class="preview-rule"></span>
+              <span class="preview-pill"></span>
+            </span>
+          </div>
+        </div>
+        <span class="theme-meta">
+          <strong>Arrakis</strong>
+          <span>Wide type, sand and calm</span>
+        </span>
+      </button>
+
+      <button type="button" class="theme-choice" data-set-theme="phosphor" aria-pressed="false">
+        <div class="theme-preview" data-theme="phosphor" aria-hidden="true">
+          <div class="preview-bar">
+            <span class="preview-dot"></span>
+            <span class="preview-line"></span>
+          </div>
+          <div class="preview-body">
+            <span class="preview-poster"></span>
+            <span class="preview-stack">
+              <span class="preview-title"></span>
+              <span class="preview-rule"></span>
+              <span class="preview-pill"></span>
+            </span>
+          </div>
+        </div>
+        <span class="theme-meta">
+          <strong>Phosphor</strong>
+          <span>Retro terminal, duotone posters</span>
+        </span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- TEMPLATES -->
+  <template id="tpl-card">
+    <article class="movie-card" data-movie>
+      <div class="card-poster" data-frame>
+        <img data-slot-img="poster" data-sizes="(max-width: 640px) 46vw, (max-width: 1024px) 22vw, 15vw" alt="" loading="lazy" decoding="async">
+        <span class="frame-fallback" data-slot="fallbackTitle"></span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-rank" data-slot="rank"></span>
+          <span class="card-mine" data-slot="mine" hidden></span>
+        </div>
+        <h2 class="card-title">
+          <a class="card-link" data-href="movie"><span data-slot="title"></span></a>
+        </h2>
+        <div class="card-meta">
+          <span data-slot="year"></span>
+          <span aria-hidden="true">&middot;</span>
+          <span data-slot="runtime"></span>
+        </div>
+        <div class="card-rating">
+          <span class="meta-label">TMDB rating</span>
+          <strong data-slot="rating"></strong>
+          <span class="card-votes" data-slot="votes"></span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-icon" data-action="toggle-compare" aria-pressed="false" aria-label="Compare">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M4 5h5v10H4zM11 5h5v10h-5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-icon" data-action="toggle-watch" aria-pressed="false" aria-label="Watchlist">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M5 3.5h10v13l-5-3.5-5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="tpl-row">
+    <tr data-movie>
+      <td class="num col-rank" data-slot="rank"></td>
+      <td class="col-title">
+        <a class="row-link" data-href="movie"><span data-slot="title"></span></a>
+      </td>
+      <td class="num col-year" data-slot="year"></td>
+      <td class="col-director" data-slot="director"></td>
+      <td class="num col-runtime" data-slot="runtime"></td>
+      <td class="num col-rating" data-slot="rating"></td>
+      <td class="num col-votes" data-slot="votes"></td>
+      <td class="num col-mine" data-slot="mine"></td>
+      <td class="col-actions">
+        <div class="row-actions">
+          <button type="button" class="btn-icon" data-action="toggle-compare" aria-pressed="false" aria-label="Compare">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M4 5h5v10H4zM11 5h5v10h-5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-icon" data-action="toggle-watch" aria-pressed="false" aria-label="Watchlist">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M5 3.5h10v13l-5-3.5-5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tpl-tile">
+    <a class="subgenre-tile" data-href="subgenre">
+      <div class="tile-frame" data-frame>
+        <img data-slot-img="backdrop" data-sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 35vw" alt="" loading="lazy" decoding="async">
+        <span class="frame-fallback" data-slot="fallbackTitle"></span>
+      </div>
+      <div class="tile-scrim" aria-hidden="true"></div>
+      <div class="tile-meta">
+        <span class="tile-name" data-slot="name"></span>
+        <span class="tile-count" data-slot="count"></span>
+      </div>
+    </a>
+  </template>
+
+  <template id="tpl-top">
+    <li class="top-item">
+      <a class="top-link" data-href="movie">
+        <span class="top-rank" data-slot="rank"></span>
+        <div class="top-poster" data-frame>
+          <img data-slot-img="poster" data-sizes="(max-width: 640px) 22vw, 120px" alt="" loading="lazy" decoding="async">
+          <span class="frame-fallback" data-slot="fallbackTitle"></span>
+        </div>
+        <div class="top-info">
+          <span class="top-title" data-slot="title"></span>
+          <span class="top-byline">
+            <span data-slot="director"></span>
+            <span aria-hidden="true">&middot;</span>
+            <span data-slot="year"></span>
+          </span>
+        </div>
+        <div class="top-score">
+          <span class="meta-label">TMDB rating</span>
+          <strong class="top-rating" data-slot="rating"></strong>
+          <span class="top-votes" data-slot="votes"></span>
+        </div>
+      </a>
+    </li>
+  </template>
+
+  <template id="tpl-chip">
+    <a class="sub-chip">
+      <span class="chip-name" data-slot="name"></span>
+      <span class="chip-rank" data-slot="rank"></span>
+    </a>
+  </template>
+
+  <template id="tpl-cast">
+    <li class="cast-item">
+      <span class="cast-name" data-slot="name"></span>
+      <span class="cast-character" data-slot="character"></span>
+    </li>
+  </template>
+
+  <template id="tpl-sub-option">
+    <label class="sub-option" data-sub>
+      <input type="checkbox">
+      <span class="sub-option-dot" aria-hidden="true"></span>
+      <span class="sub-option-name" data-slot="name"></span>
+    </label>
+  </template>
+
+  <template id="tpl-compare-head">
+    <th scope="col" class="compare-col-head">
+      <div class="compare-head-card">
+        <div class="compare-poster" data-frame>
+          <img data-slot-img="poster" data-sizes="130px" alt="" loading="lazy" decoding="async">
+          <span class="frame-fallback" data-slot="fallbackTitle"></span>
+        </div>
+        <a class="compare-title" data-href="movie"><span data-slot="title"></span></a>
+        <span class="compare-year" data-slot="year"></span>
+        <button type="button" class="btn-icon btn-remove" data-action="remove-compare" aria-label="Remove from compare">
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </div>
+    </th>
+  </template>
+
+  <template id="tpl-bar">
+    <div class="bar-row">
+      <div class="bar-meta">
+        <span class="bar-title" data-slot="title"></span>
+        <span class="bar-value" data-slot="rating"></span>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill"></div>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-agent">
+    <tr>
+      <th scope="row" data-slot="name"></th>
+      <td data-slot="model"></td>
+      <td class="col-built" data-slot="built"></td>
+      <td class="num" data-slot="tasks"></td>
+      <td class="num" data-slot="time"></td>
+      <td class="num" data-slot="tokensIn"></td>
+      <td class="num" data-slot="tokensOut"></td>
+      <td class="num" data-slot="cost"></td>
+      <td class="num" data-slot="extraCost"></td>
+      <td class="num" data-slot="contribution"></td>
+    </tr>
+  </template>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

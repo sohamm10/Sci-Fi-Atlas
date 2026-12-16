@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Theme: Event Horizon (Default)
+   Obsidian void, ivory Bodoni display serif, Hanken Grotesk text, amber hairlines
+   ========================================================================== */
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../../assets/fonts/bodoni-moda-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../../assets/fonts/bodoni-moda-latin-ext.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D1, U+02D3-02FF, U+0300-0302, U+0306-0307, U+030A, U+030C, U+031B, U+0323-0328, U+0331, U+0335, U+0338, U+0391-03C9, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../../assets/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../../assets/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D1, U+02D3-02FF, U+0300-0302, U+0306-0307, U+030A, U+030C, U+031B, U+0323-0328, U+0331, U+0335, U+0338, U+0391-03C9, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+[data-theme="event-horizon"] {
+  color-scheme: dark;
+
+  --bg: #07080B;
+  --surface: #0E1117;
+  --surface-2: #151A24;
+  --ink: #F2EEE6;
+  --ink-muted: #A9A49A;
+  --accent: #FFB454;
+  --accent-ink: #07080B;
+  --accent-2: #90CCF4;
+  --border: #252B37;
+  --border-strong: #656D80;
+  --focus-ring: #FFB454;
+  --selection-bg: #FFB454;
+  --selection-ink: #07080B;
+  --scrollbar-track: #07080B;
+  --scrollbar-thumb: #3C4352;
+  --scrim-rgb: 7, 8, 11;
+
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --font-label: "Hanken Grotesk", system-ui, sans-serif;
+
+  --display-weight: 600;
+  --display-width: 100%;
+  --display-leading: 0.94;
+  --display-case: none;
+  --tracking-display: -0.028em;
+  --tracking-label: 0.16em;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --border-width: 1px;
+
+  --frame-bg: #0E1117;
+  --img-filter: contrast(1.03) saturate(0.98);
+  --img-blend: normal;
+  --surface-texture: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 180, 84, 0.05), transparent 65%);
+
+  --dur-fast: 240ms;
+  --dur-ui: 650ms;
+  --dur-img: 850ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subgenre accents tuned for Event Horizon (>= 4.5:1 on bg & surface-2) */
+[data-theme="event-horizon"] [data-sub="space-opera"] { --accent-sub: #FFB454; }
+[data-theme="event-horizon"] [data-sub="cyberpunk"] { --accent-sub: #68D8FF; }
+[data-theme="event-horizon"] [data-sub="time-travel"] { --accent-sub: #B6A8FF; }
+[data-theme="event-horizon"] [data-sub="dystopian"] { --accent-sub: #F28482; }
+[data-theme="event-horizon"] [data-sub="post-apocalyptic"] { --accent-sub: #E0A96D; }
+[data-theme="event-horizon"] [data-sub="alien-contact"] { --accent-sub: #7AE582; }
+[data-theme="event-horizon"] [data-sub="ai-robots"] { --accent-sub: #90CCF4; }
+[data-theme="event-horizon"] [data-sub="sci-fi-horror"] { --accent-sub: #FF7575; }
+[data-theme="event-horizon"] [data-sub="kaiju-monsters"] { --accent-sub: #F4A261; }
+[data-theme="event-horizon"] [data-sub="sci-fi-comedy"] { --accent-sub: #FFE066; }
+
+[data-theme="event-horizon"] .hero-title {
+  font-weight: 500;
+  letter-spacing: -0.032em;
+}
