@@ -1,6 +1,6 @@
 {
  "generatedAt": "2026-12-16",
- "elapsed": "1 h 60 min (estimated)",
+ "elapsed": "2 h 1 min (estimated)",
  "waiting": "5 min (estimated)",
  "intro": "Claude planned and checked the work, and four other AI agents did most of the building. This is what each one did, how long it took and what it would cost.",
  "agents": [
@@ -10,19 +10,19 @@
    "built": "Plan, spec, 10 introductions, 71 takes, font settings, corrections, testing, publishing",
    "tasks": "7 / 0 / 0",
    "time": {
-    "value": "53 min",
+    "value": "54 min",
     "basis": "estimated"
    },
    "tokensIn": {
-    "value": "16,827,997",
+    "value": "17,248,997",
     "basis": "measured"
    },
    "tokensOut": {
-    "value": "134,457",
+    "value": "135,209",
     "basis": "measured"
    },
    "cost": {
-    "value": "$8.69",
+    "value": "$8.81",
     "basis": "estimated"
    },
    "extraCost": {
@@ -146,19 +146,19 @@
   "built": "",
   "tasks": "12 / 1 / 1",
   "time": {
-   "value": "2 h 26 min",
+   "value": "2 h 27 min",
    "basis": "estimated"
   },
   "tokensIn": {
-   "value": "30,357,160",
+   "value": "30,778,160",
    "basis": "measured"
   },
   "tokensOut": {
-   "value": "479,660",
+   "value": "480,412",
    "basis": "measured"
   },
   "cost": {
-   "value": "$10.24",
+   "value": "$10.36",
    "basis": "estimated"
   },
   "extraCost": {
@@ -172,7 +172,7 @@
   "Share of the project: each task had a weight, all adding up to 100. The weight was split between the agents whose work survived in the finished site. The split is a judgement by Claude, which is also one of the agents.",
   "Claude's share is higher than first planned (45% instead of 32%), because fixes to other agents' work count towards Claude.",
   "The Settings panel with 20 print fonts was requested after the weights were set, so it isn't part of the percentages. Claude built it. Its time, tokens and lines are included.",
-  "Input tokens include text re-read from cache: Claude 16,356,201, Antigravity 1,733,235, Codex 7,357,258, DeepSeek 3,816,320. Cached text costs much less.",
+  "Input tokens include text re-read from cache: Claude 16,775,065, Antigravity 1,733,235, Codex 7,357,258, DeepSeek 3,816,320. Cached text costs much less.",
   "Costs are measured tokens multiplied by official API prices on 16 December 2026. They are estimates of what the work would cost through the API.",
   "Extra is what was probably paid on top of subscriptions. Claude and Antigravity are assumed to be covered by a plan; Codex ran on a ChatGPT sign-in; DeepSeek is assumed to be billed by use; Ollama ran on this PC.",
   "The four workers were meant to run at the same time, but DeepSeek, Antigravity and Codex ended up running one after another. Ollama's draft and the data download ran alongside them.",
