@@ -1,6 +1,6 @@
 {
  "generatedAt": "2026-12-16",
- "elapsed": "1 h 36 min (estimated)",
+ "elapsed": "1 h 41 min (estimated)",
  "waiting": "2 min (estimated)",
  "intro": "Claude planned and checked the work, and four other AI agents did most of the building. This is what each one did, how long it took and what it would cost.",
  "agents": [
@@ -10,19 +10,19 @@
    "built": "Plan, spec, 10 introductions, 71 takes, corrections, testing, publishing",
    "tasks": "6 / 0 / 0",
    "time": {
-    "value": "33 min",
+    "value": "37 min",
     "basis": "estimated"
    },
    "tokensIn": {
-    "value": 12812819,
+    "value": "13,197,690",
     "basis": "measured"
    },
    "tokensOut": {
-    "value": 114130,
+    "value": "115,323",
     "basis": "measured"
    },
    "cost": {
-    "value": "$7.17",
+    "value": "$7.33",
     "basis": "estimated"
    },
    "extraCost": {
@@ -41,11 +41,11 @@
     "basis": "measured"
    },
    "tokensIn": {
-    "value": 2056855,
+    "value": "2,056,855",
     "basis": "measured"
    },
    "tokensOut": {
-    "value": 90376,
+    "value": "90,376",
     "basis": "measured"
    },
    "cost": {
@@ -68,11 +68,11 @@
     "basis": "measured"
    },
    "tokensIn": {
-    "value": 7606838,
+    "value": "7,606,838",
     "basis": "measured"
    },
    "tokensOut": {
-    "value": 116660,
+    "value": "116,660",
     "basis": "measured"
    },
    "cost": {
@@ -95,11 +95,11 @@
     "basis": "measured"
    },
    "tokensIn": {
-    "value": 3863167,
+    "value": "3,863,167",
     "basis": "measured"
    },
    "tokensOut": {
-    "value": 135145,
+    "value": "135,145",
     "basis": "measured"
    },
    "cost": {
@@ -122,11 +122,11 @@
     "basis": "measured"
    },
    "tokensIn": {
-    "value": 2303,
+    "value": "2,303",
     "basis": "measured"
    },
    "tokensOut": {
-    "value": 3022,
+    "value": "3,022",
     "basis": "measured"
    },
    "cost": {
@@ -146,19 +146,19 @@
   "built": "",
   "tasks": "11 / 1 / 1",
   "time": {
-   "value": "2 h 6 min",
+   "value": "2 h 10 min",
    "basis": "estimated"
   },
   "tokensIn": {
-   "value": 26341982,
+   "value": "26,726,853",
    "basis": "measured"
   },
   "tokensOut": {
-   "value": 459333,
+   "value": "460,526",
    "basis": "measured"
   },
   "cost": {
-   "value": "$8.72",
+   "value": "$8.88",
    "basis": "estimated"
   },
   "extraCost": {
@@ -171,7 +171,7 @@
   "Tasks are shown as done / failed / retried. Codex's first JavaScript attempt was rejected and redone.",
   "Share of the project: each task had a weight, all adding up to 100. The weight was split between the agents whose work survived in the finished site. The split is a judgement by Claude, which is also one of the agents.",
   "Claude's share is higher than first planned (45% instead of 32%), because fixes to other agents' work count towards Claude.",
-  "Input tokens include text re-read from cache: Claude 12,381,660, Antigravity 1,733,235, Codex 7,357,258, DeepSeek 3,816,320. Cached text costs much less.",
+  "Input tokens include text re-read from cache: Claude 12,758,643, Antigravity 1,733,235, Codex 7,357,258, DeepSeek 3,816,320. Cached text costs much less.",
   "Costs are measured tokens multiplied by official API prices on 16 December 2026. They are estimates of what the work would cost through the API.",
   "Extra is what was probably paid on top of subscriptions. Claude and Antigravity are assumed to be covered by a plan; Codex ran on a ChatGPT sign-in; DeepSeek is assumed to be billed by use; Ollama ran on this PC.",
   "The four workers were meant to run at the same time, but DeepSeek, Antigravity and Codex ended up running one after another. Ollama's draft and the data download ran alongside them.",
