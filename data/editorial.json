@@ -1,0 +1,107 @@
+{
+ "subgenres": {
+  "space-opera": {
+   "intro": "Space opera works at the scale of myth: dynasties, fleets and family grudges that happen to span star systems. The science can be loose, because the real subject is destiny, loyalty and the thrill of somewhere else."
+  },
+  "cyberpunk": {
+   "intro": "Cyberpunk asks what is left of a person once the body is hardware and the mind can be copied. Its cities are crowded and wet, its corporations outrank governments, and its heroes mostly want their own selves back."
+  },
+  "time-travel": {
+   "intro": "Time travel stories are really about regret. The machine, the loop or the paradox is only a way to ask which moment you would change, and what you would lose by changing it."
+  },
+  "dystopian": {
+   "intro": "A dystopia takes one habit of the present and follows it to the end of the line. The best ones frighten because daily life inside them still looks orderly, and somebody is always comfortable."
+  },
+  "post-apocalyptic": {
+   "intro": "After the collapse, every object becomes precious and every stranger a question. These films strip society down to see which parts people would rebuild first, and which they would be glad to lose."
+  },
+  "alien-contact": {
+   "intro": "Whoever arrives from the sky, the film is about us. Contact stories measure how we treat the unknown: with language, with weapons, or with a bicycle basket and a blanket."
+  },
+  "ai-robots": {
+   "intro": "Build something that thinks and you have to decide what you owe it. From silent-era automatons to voices in an earpiece, these films keep finding people who are less humane than their machines."
+  },
+  "sci-fi-horror": {
+   "intro": "Science fiction horror begins with curiosity and punishes it. A signal is answered, an experiment works, a sample is brought inside, and the rational world turns out to have no plan for what comes next."
+  },
+  "kaiju-monsters": {
+   "intro": "A giant monster is never only an animal. It can be the bomb, the sea, corporate greed or plain bad luck, given a body large enough for a whole city to look at."
+  },
+  "sci-fi-comedy": {
+   "intro": "Comedy suits science fiction because the future is bound to be badly run. These films keep the wonder and remove the dignity, leaving time machines that stall and aliens with poor manners."
+  }
+ },
+ "takes": {
+  "1891": "The rare sequel that grows by shrinking: it trades a victory lap for doubt, cold and defeat. The training scenes have more weight than any of the battles.",
+  "11": "Its real invention is texture. Everything looks used, so a fairy tale about farm boys and wizards feels like a place with a history.",
+  "693134": "Villeneuve lets triumph curdle in front of you. It's a huge war film that stays suspicious of its own hero, and that tension is what makes it more than spectacle.",
+  "1892": "Half of it is a solemn family reckoning and half is a toy shop, and the halves don't always speak. The throne room scenes are strong enough to carry both.",
+  "447365": "The angriest and most tender film of the trilogy. Giving the story to Rocket turns a joke character into its conscience.",
+  "438631": "A film of weight and silence that trusts scale to do the talking. It stops more than it ends, but few blockbusters feel this physically vast.",
+  "503314": "Barely pauses for breath, and doesn't need to. The fight animation changes style as it escalates, so sheer excess becomes a kind of storytelling.",
+  "19995": "The plot is familiar, but the ecosystem isn't. Cameron's great skill here is making you want to live in the place before he threatens it.",
+  "18": "Gaudy, silly and completely sure of itself. It looks like a comic book designed by a fashion house, and the opera scene alone earns its reputation.",
+  "330459": "The characters are thin, but the sense of sacrifice isn't. Its last act gives the whole saga something it often lacks: a cost.",
+  "603": "Still the best argument that an action film can be a philosophy lesson without slowing down. The ideas are borrowed, and the confidence is all its own.",
+  "78": "A detective story that loses interest in the case and starts staring at the rain. Slow in the best sense, with the finest final speech in the genre.",
+  "149": "Animated with a fury that still looks impossible. The story can be hard to follow, but the feeling of a city about to burst never is.",
+  "9323": "Cool, quiet and more interested in questions than gunfights. Its still passages, drifting through the city, are where it thinks hardest.",
+  "335984": "A sequel with the patience of the original and a loneliness of its own. Every frame is composed, yet it's the small hopes of its lead that stay with you.",
+  "333339": "A dazzling arcade of references with a fairly ordinary story at the controls. Spielberg's sheer fluency with movement makes it fun anyway.",
+  "500664": "A lean, nasty revenge film with one brilliant idea: a man watching his own body fight. It gets more from a small budget than most get from a large one.",
+  "180": "A chase film with a proper moral puzzle inside it. The surveillance gadgets have aged into plain realism, which makes it sharper now than on release.",
+  "5548": "A brutal satire dressed as an action toy. The jokes about advertising and privatisation land harder than the bullets, and underneath is a sad story about memory.",
+  "157336": "It reaches for the cosmic and is best when it's domestic. The physics gives it grandeur, but a man watching years of messages gives it a heart.",
+  "105": "As close to a perfect script as popular cinema gets. Every throwaway detail is a promise, and every promise is kept.",
+  "299534": "Less a film than a long goodbye, and surprisingly patient about it. The quiet first hour is braver than the battle everyone remembers.",
+  "280": "An action film about learning to value a life, taught by a machine. The effects still hold up because they serve menace and not decoration.",
+  "165": "Messier than the first, and more daring: it climbs back inside its own predecessor and runs around the set. The invention outweighs the clutter.",
+  "218": "Made like a horror film, with a killer that simply doesn't stop. Its grime and urgency give it a force the bigger sequels never quite copied.",
+  "31011": "Overstuffed, beautiful and sincere about every life we don't lead. It may lose you now and then, but it's worth getting lost in.",
+  "137113": "The funniest use of dying since Groundhog Day. Watching a smug coward become competent one failure at a time never wears thin.",
+  "63": "Gilliam turns a time-travel puzzle into a fever. Nobody in it is certain of anything, and that instability is the point and the pleasure.",
+  "127585": "The rare superhero film where the stakes are a conversation. It juggles two eras with surprising clarity and gives its best scene to a kitchen and a pop song.",
+  "10681": "A nearly wordless love story followed by a lively satire. The first half is among the finest things Pixar has made.",
+  "185": "Dazzling and deliberately repellent. Kubrick makes style itself complicit, so the discomfort you feel is the argument.",
+  "752": "Blunt, theatrical and proud of both. It's more pamphlet than prophecy, but the performances give the slogans a pulse.",
+  "263115": "A western in superhero clothing, about bodies that wear out and care that comes late. Its restraint makes the violence hurt.",
+  "19": "Nearly a century on, every movie city is still paying it rent. The message is simple, but the images have never been equalled for sheer authority.",
+  "76341": "One long chase that tells its whole story through motion. It looks like chaos and is cut with total precision, and it belongs to Furiosa.",
+  "18491": "A raw, confrontational ending that refuses to comfort anyone, its own audience included. Hard to love, and impossible to shake off.",
+  "522402": "A small, gentle film about teaching someone how to go on without you. Tom Hanks talking to a robot and a dog turns out to be plenty.",
+  "283566": "After decades of anguish, it chooses kindness. The calm village chapters are the surprise, and they make the farewell feel earned.",
+  "447332": "A simple rule, applied without mercy. It makes a whole cinema afraid of its own popcorn, and hides a story about parents inside the trick.",
+  "520763": "Loses some of the first film's intimacy but none of its control. The opening sequence is a lesson in building dread from an ordinary afternoon.",
+  "786892": "Broader and more novelistic than Fury Road, with more sorrow in it. It explains a legend without shrinking her, which is harder than it looks.",
+  "24428": "The trick isn't the invasion, it's the bickering. It made a crowd of leads feel like a team, and countless imitators have shown how hard that is.",
+  "1091": "Paranoia as a special effect. The creature work is astonishing, but the real horror is a room of tired men doing sums about each other.",
+  "679": "Cameron swaps dread for adrenaline and loses almost nothing. Beneath the hardware it's a film about two mothers, and Weaver is magnificent.",
+  "329865": "A first-contact film where the hero's weapon is grammar. It's clever about language and devastating about time.",
+  "766507": "Strips the series back to a hunter, a landscape and a lesson. Clear, patient action and a heroine who wins by paying attention.",
+  "106": "Begins as a swaggering commando film, then quietly takes every swagger away. A neat joke about muscle, told with a straight face.",
+  "601": "Childhood seen from waist height, with adults as torches and keys. Its sentiment is earned because the loneliness comes first.",
+  "11544": "A messy, warm film about a broken family that happens to include a small blue menace. Its sisters feel more real than most live-action ones.",
+  "17654": "Starts as a mock news report and tightens into something furious. Its hero is hard to like, which is exactly what makes his change matter.",
+  "62": "Cinema's great leap of faith in its audience. It explains almost nothing, and its calmest voice belongs to the most frightening character.",
+  "10386": "A perfect small film about choosing who you are. It speaks to children about fear and weapons without ever talking down.",
+  "152601": "It takes an easy joke, a man in love with his software, and treats it with complete tenderness. Scarlett Johansson builds a whole person from breath and timing.",
+  "348": "A haunted house with nowhere to run outside. Its working-class crew and unhurried pace make the fear feel practical, and the design has never been bettered.",
+  "940721": "The best human story this series has told in decades, so the monster frightens again. It's about guilt and the stubborn decision to live.",
+  "10331": "Made for almost nothing, and it changed horror. The dead are the simple part; the people in the house are the disaster.",
+  "9426": "A love story that decays in front of you. The effects are famous for disgust, but Jeff Goldblum makes it a tragedy.",
+  "329": "Spielberg withholds, then delivers, and the awe comes before the terror. The dinosaurs still convince because the film lets people simply look at them.",
+  "399566": "It knows exactly what you came for. The humans are furniture, but the fights are bright, legible and cheerfully enormous.",
+  "1678": "Far sadder than its reputation. Beneath the rubber suit is a country nine years past the bomb, and the film never lets you forget it.",
+  "563": "A recruitment advert that expects you to notice. Verhoeven plays the fascism so straight that many people missed the joke, which rather proves it.",
+  "315011": "The monster is dreadful, but the meetings are worse. A razor-sharp satire of bureaucracy that makes paperwork as tense as atomic breath.",
+  "829402": "A giant-hero film that's really about sleepless parenting. Bold colour and real warmth make it welcoming even if you've never met Ultraman.",
+  "823464": "Closer to a wrestling card than a film, and happiest when no one is speaking. The wordless ape scenes are better storytelling than the dialogue.",
+  "68726": "Pure playground joy, built with a craftsman's care. Del Toro gives every machine weight and rust, so the silliness feels solid.",
+  "284053": "It discovers that Thor is funny and never looks back. The colour and the looseness are a relief, even when the jokes crowd out the tragedy.",
+  "533535": "Relentless, rude and oddly fond of forgotten films. It works best as a double act, with Jackman's weariness keeping Reynolds in check.",
+  "792307": "A grown woman discovers the world with no sense of shame, and the film shares her appetite. Emma Stone is fearless, and funnier than anyone else in the room.",
+  "68": "A nightmare about paperwork with the energy of a cartoon. It sprawls, but no film has better captured being crushed by a form.",
+  "196": "The gentlest of the three, swapping paradoxes for a western romance. Lighter than the others, and a kind way to say goodbye.",
+  "482321": "A sweet, quick-witted film about friendship as a product. It's sharper on tech companies than you'd expect from something this cuddly."
+ }
+}
